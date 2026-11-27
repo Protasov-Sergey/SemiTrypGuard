@@ -1,0 +1,868 @@
+"""Stage 3.6.2: persistent navigation and reliable motif form state.
+
+The deployment/runtime is still the controlled local Streamlit prototype.
+This file deliberately does not implement uploads, users or remote execution.
+"""
+
+import hashlib
+import os
+
+import streamlit as st
+
+from stage36_viewmodel import CleavageBackgroundViewModel
+from stage34_presentation import label_for_class, protein_track_html
+from stage34_1_presentation import (
+    evidence_detail_rows, evidence_table_rows, protein_name, site_table_rows,
+)
+from stage35_presentation import frequency_logo_svg, motif_site_table_rows
+from stage36_presentation import (
+    composition_heatmap_svg, svg_for_streamlit, top_composition_shifts,
+)
+from stage36_2_state import (
+    SECTIONS, background_request_is_current, profile_signature,
+    remember_background_request, starting_motif_filters, submit_motif_profile,
+)
+from native_reader import sha256
+
+
+st.set_page_config(
+    page_title="SemiTrypGuard Studio | Cleavage Atlas",
+    page_icon="🧬",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
+
+
+@st.cache_resource(show_spinner="Checking the study...")
+def open_model(db, digest, revision):
+    # The SHA256 verification is costly for the full DB, so instantiate once
+    # per distinct path/hash/revision, not on every widget interaction.
+    return CleavageBackgroundViewModel(db, digest, revision)
+
+
+@st.cache_data(show_spinner="Building a site-weighted motif profile...")
+def cached_motif_catalog(db, digest, revision, event_class, protein_query,
+                         motif, hide_decoys):
+    model = open_model(db, digest, revision)
+    return model.motif_catalog(
+        event_class=event_class, protein_query=protein_query,
+        motif=motif, hide_decoys=hide_decoys,
+    )
+
+
+@st.cache_data(show_spinner="Enumerating source-scoped background opportunities...")
+def cached_opportunity_comparison(db, digest, revision, event_class,
+                                  protein_query, motif, hide_decoys):
+    model = open_model(db, digest, revision)
+    catalog = cached_motif_catalog(
+        db, digest, revision, event_class, protein_query, motif, hide_decoys,
+    )
+    return model.opportunity_comparison(catalog)
+
+
+def download_page(model, label, records, stem, view_filters):
+    """One click produces both formats, each scoped to the displayed page."""
+    left, right = st.columns(2)
+    with left:
+        st.download_button(
+            "Download CSV", model.export_csv(records),
+            file_name=f"{stem}.csv", mime="text/csv", key=f"{stem}_csv",
+        )
+    with right:
+        st.download_button(
+            "Download CSV + provenance JSON (ZIP)",
+            model.export_filtered_page_zip(label, records, stem, view_filters),
+            file_name=f"{stem}.zip", mime="application/zip",
+            key=f"{stem}_bundle",
+        )
+    st.caption(
+        "Downloads contain the current results page only. The ZIP includes "
+        "both CSV and JSON; JSON records the study's source hash, "
+        "scientific revision, and the active view filters."
+    )
+
+
+def show_detail(model, selected, site):
+    """Make biological coordinates primary; retain technical IDs in detail."""
+    accession = site["accession"] or "Unresolved protein reference"
+    pos = site["bond0"]
+    st.subheader(f'{protein_name(site.get("accession"), site.get("description"))} · bond {pos}')
+    st.caption(f"Full protein reference: {accession}")
+    if site.get("description"):
+        st.write(site["description"])
+    if site.get("is_decoy") == 1:
+        st.warning("This protein is marked as a decoy in the source reference.")
+    elif site.get("is_decoy") is None:
+        st.caption("Target/decoy status is unavailable for this reference.")
+
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Distinct PSM IDs", selected["n_distinct_psm_ids"])
+    c2.metric("Mapping evidence rows", selected["n_evidence_records"])
+    c3.metric("Analytical events", selected["n_events"])
+    st.caption(
+        "PSM count is identification support, not a count of independent "
+        "biological replicates. Evidence rows can share a PSM. On a filtered "
+        "results page these counts refer to the selected event class; an "
+        "advanced exact-ID lookup reports all classes."
+    )
+
+    if site["context_status"] == "sequence_located":
+        st.markdown("**Recorded sites across this protein**")
+        track = model.protein_track(site["site_id"])
+        visual = protein_track_html(
+            track["sites"], site["sequence_length"],
+            site["site_id"], site["bond0"],
+        )
+        if visual:
+            st.markdown(visual, unsafe_allow_html=True)
+            st.caption(
+                "Orange: selected bond; teal: includes semi-N; blue: "
+                "includes semi-C; gray: control/other. Markers are physical "
+                "sites, not counts of independent experiments."
+            )
+        if track["truncated"]:
+            st.warning(
+                "Protein track shows the first 500 recorded sites only; "
+                "it is not a complete distribution for this protein."
+            )
+        st.markdown("**Protein sequence around the recorded bond**")
+        flank = st.select_slider(
+            "Residues on each side", options=[4, 8, 12, 20], value=8,
+            key=f'flank_{site["site_id"]}',
+        )
+        context = model.site_context(site["site_id"], flank=flank)
+        left = context["left_flank"]
+        right = context["right_flank"]
+        st.code(f"…{left} | {right}…", language=None)
+        st.caption(
+            f'P1|P1′ = {site["cleavage_pair"]} · bond0 = {pos} · '
+            f'protein length = {site["sequence_length"]} residues. '
+            "bond0 counts residues to the left; the flanking residues "
+            "are numbered in the source sequence."
+        )
+        if site["P1"] is None or site["P1_prime"] is None:
+            st.info("Terminal boundary: one flanking residue does not exist.")
+    else:
+        explanations = {
+            "reference_not_found": (
+                "No protein row with this exact protein ID and reference "
+                "source was found. Coordinates have not been reconstructed."
+            ),
+            "sequence_unavailable": "The source protein has no sequence.",
+            "bond_out_of_range": (
+                "Recorded bond coordinate lies outside the source sequence. "
+                "The atlas has not silently corrected it."
+            ),
+        }
+        st.warning(explanations.get(site["context_status"],
+                                    "Sequence context is unavailable."))
+
+    with st.expander("Record identity and traceability"):
+        st.write("Site ID:", site["site_id"])
+        st.write("Internal protein ID:", site["protein_id"])
+        st.write("Reference source ID:", site["reference_source_id"])
+        st.write("Site coordinate (bond0):", site["bond0"])
+        st.write("Sequence context status:", site["context_status"])
+
+
+db = os.environ.get("STG_DB")
+digest = os.environ.get("STG_SQLITE_SHA")
+revision = os.environ.get("STG_REVISION")
+
+st.title("SemiTrypGuard Studio")
+st.caption("Stage 3.6.2 · Persistent Motif Explorer · Read-only development build")
+
+if not all((db, digest, revision)):
+    st.error(
+        "This study is not configured. Ask the person maintaining the "
+        "installation to connect a verified native dataset."
+    )
+    st.stop()
+
+try:
+    model = open_model(db, digest, revision)
+    overview = model.overview()
+except Exception as exc:
+    st.error("The verified study could not be opened. No data were changed.")
+    with st.expander("Technical diagnostic for the administrator"):
+        st.exception(exc)
+    st.stop()
+
+st.info(
+    "Identification-only study. A recorded boundary is not proof of "
+    "endogenous proteolysis or of a particular protease's activity. "
+    "Calibrated event-level inference is not available."
+)
+
+counts = overview["counts"]
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("PSMs", f'{counts.get("psm", 0):,}')
+c2.metric("Physical sites", f'{counts.get("site", 0):,}')
+c3.metric("Analytical events", f'{counts.get("event", 0):,}')
+c4.metric("Evidence records", f'{counts.get("evidence", 0):,}')
+
+motif_classes = [row["end_class"] for row in model.event_class_totals()]
+if "stage35_filters" not in st.session_state:
+    st.session_state["stage35_filters"] = starting_motif_filters(motif_classes)
+motif_filters = st.session_state["stage35_filters"]
+
+# The prior st.tabs() had no tracked active state and could jump back to the
+# first tab during reruns triggered by form submissions and long computations.
+# Horizontal radio is supported by older Streamlit builds and its stable key
+# keeps the selected workspace on every rerun, including background builds.
+active_section = st.radio(
+    "Workspace", SECTIONS, horizontal=True,
+    key="stage36_2_active_section", label_visibility="collapsed",
+)
+
+if active_section == "Explore cleavage sites":
+    st.header("Find and inspect a cleavage site")
+    st.caption(
+        "Start with a protein name/accession or an observed peptide. "
+        "Choose a site to inspect its sequence, mapped evidence and "
+        "original records. No programming knowledge is required."
+    )
+
+    available_classes = [r["end_class"] for r in model.event_class_totals()]
+    if "stage34_filters" not in st.session_state:
+        st.session_state["stage34_filters"] = {
+            "protein_query": None, "peptide_fragment": None,
+            "bond0": None, "hide_decoys": True,
+            "event_class": "semi_N" if "semi_N" in available_classes else None,
+        }
+    if "stage34_page" not in st.session_state:
+        st.session_state["stage34_page"] = 1
+    current_search = st.session_state["stage34_filters"]
+    for state_key, initial in (
+        ("stage36_2_search_protein", current_search["protein_query"] or ""),
+        ("stage36_2_search_peptide", current_search["peptide_fragment"] or ""),
+        ("stage36_2_search_bond", "" if current_search["bond0"] is None
+         else str(current_search["bond0"])),
+        ("stage36_2_search_class", current_search["event_class"]),
+        ("stage36_2_search_decoys", current_search["hide_decoys"]),
+    ):
+        if state_key not in st.session_state:
+            st.session_state[state_key] = initial
+
+    with st.form("stage34_site_search"):
+        col_a, col_b, col_c = st.columns([2, 2, 1])
+        protein_query = col_a.text_input(
+            "Protein accession or name", placeholder="e.g. P12345 or KLK7",
+            key="stage36_2_search_protein",
+        )
+        fragment = col_b.text_input(
+            "Observed peptide contains", placeholder="e.g. PEPTIDE",
+            key="stage36_2_search_peptide",
+        )
+        bond_text = col_c.text_input(
+            "Bond position (optional)", placeholder="e.g. 231",
+            key="stage36_2_search_bond",
+        )
+        class_options = [None] + available_classes
+        col_class, col_decoys = st.columns([2, 2])
+        event_class = col_class.selectbox(
+            "Event class", class_options,
+            key="stage36_2_search_class",
+            format_func=lambda name: (
+                "All recorded classes" if name is None else label_for_class(name)
+            ),
+        )
+        hide_decoys = col_decoys.checkbox(
+            "Hide explicitly marked decoys",
+            help="Unknown target/decoy status remains visible and labelled.",
+            key="stage36_2_search_decoys",
+        )
+        submitted = st.form_submit_button(
+            "Search sites", type="primary", use_container_width=True,
+        )
+
+    if submitted:
+        try:
+            bond = int(bond_text) if bond_text.strip() else None
+            if bond is not None and bond < 0:
+                raise ValueError()
+            if fragment.strip() and len(fragment.strip()) < 3:
+                raise ValueError("Peptide search needs at least 3 letters")
+            st.session_state["stage34_filters"] = {
+                "protein_query": protein_query.strip() or None,
+                "peptide_fragment": fragment.strip() or None,
+                "bond0": bond,
+                "hide_decoys": hide_decoys,
+                "event_class": event_class,
+            }
+            st.session_state["stage34_page"] = 1
+        except ValueError:
+            st.error(
+                "Enter a nonnegative whole-number bond position and "
+                "at least 3 letters for peptide search."
+            )
+            st.stop()
+
+    try:
+        filters = st.session_state["stage34_filters"]
+        matched_site_count = model.count_explorer_sites(**filters)
+        max_page = max(1, (matched_site_count + 24) // 25)
+        if st.session_state["stage34_page"] > max_page:
+            st.session_state["stage34_page"] = max_page
+        cpage, cnote = st.columns([1, 4])
+        page = int(cpage.number_input(
+            "Results page", min_value=1, max_value=max_page, step=1,
+            key="stage34_page",
+        ))
+        cnote.caption(
+            f"{matched_site_count:,} matching physical sites · "
+            "25 sites per page · counts respect the selected event class. "
+            "Peptide search determines site inclusion, not support counts."
+        )
+        sites = model.explorer_sites(
+            **filters,
+            limit=25, offset=(page - 1) * 25,
+        )
+    except Exception as exc:
+        st.error(f"Could not search the atlas: {exc}")
+        st.stop()
+
+    if not sites:
+        st.warning("No sites on this page. Try a broader search or page 1.")
+    else:
+        display_rows = site_table_rows(sites)
+        st.dataframe(display_rows, hide_index=True, use_container_width=True)
+        st.caption(
+            "Table names are shortened for readability. Downloads retain "
+            "full accessions, source descriptions and all original identifiers."
+        )
+        download_page(
+            model, "annotated_site_page", sites,
+            f"stg_stage34_1_sites_page_{page}",
+            {**filters, "page": page, "total_matching_sites": matched_site_count},
+        )
+
+        by_id = {row["site_id"]: row for row in sites}
+        site_id = st.selectbox(
+            "Select a site to inspect", options=list(by_id),
+            format_func=lambda key: (
+                f'{protein_name(by_id[key].get("accession"), by_id[key].get("description"))} '
+                f'· bond {by_id[key]["bond0"]} '
+                f'· {by_id[key]["n_distinct_psm_ids"]} PSM IDs'
+            ),
+        )
+        with st.expander("Open by exact site ID (advanced)"):
+            manual_id = st.text_input("Internal site_id").strip()
+        if manual_id:
+            site_id = manual_id
+
+        site = model.site_context(site_id)
+        if site is None:
+            st.error("The requested site ID was not found.")
+        else:
+            selected = by_id.get(site_id)
+            if selected is None:
+                # Exact ID may refer to a site outside the current page.
+                selected = model.site_stats(site_id)
+                st.caption(
+                    "Exact-ID lookup: counts cover all recorded "
+                    "event classes, regardless of the active filter."
+                )
+            if selected is None:
+                st.warning("Site statistics unavailable for this ID.")
+            else:
+                show_detail(model, selected, site)
+
+            n_events = model.count_events_for_site(
+                site_id, filters["event_class"]
+            )
+            events_page = int(st.number_input(
+                "Analytical events page", min_value=1,
+                max_value=max(1, (n_events + 24) // 25), step=1,
+                key=f"stage34_events_page_{site_id}",
+            ))
+            events = model.events_for_site(
+                site_id, event_class=filters["event_class"],
+                limit=25, offset=(events_page - 1) * 25,
+            )
+            if not events:
+                st.info("No events of the selected class were recorded for this site.")
+            else:
+                st.markdown(f"### Associated analytical events ({n_events})")
+                event_by_id = {event["event_id"]: event for event in events}
+                event_id = st.selectbox(
+                    "Select event / peptide terminus class",
+                    options=list(event_by_id),
+                    format_func=lambda key: (
+                        f'{label_for_class(event_by_id[key]["end_class"])} · '
+                        f'{event_by_id[key]["n_distinct_psm_ids"]} PSM IDs · '
+                        f'{event_by_id[key]["n_evidence_records"]} evidence rows'
+                    ),
+                )
+                event = event_by_id[event_id]
+                st.caption(
+                    "Event class is the recorded source classification; "
+                    "it is not a validated protease-specificity label."
+                )
+                evidence_page = int(st.number_input(
+                    "Evidence page", min_value=1,
+                    max_value=max(1, (event["n_evidence_records"] + 49) // 50),
+                    step=1,
+                    key=f"stage34_evidence_page_{event_id}",
+                ))
+                evidence = model.event_evidence_display(
+                    event_id, offset=(evidence_page - 1) * 50,
+                )
+                if evidence:
+                    st.dataframe(
+                        evidence_table_rows(evidence), hide_index=True,
+                        use_container_width=True,
+                    )
+                    st.caption(
+                        "PSM IDs are shortened only in this table. Full IDs "
+                        "and ProForma annotations are available below and "
+                        "in both download formats. 'Not recorded' is not "
+                        "equivalent to an unmodified peptide."
+                    )
+                    with st.expander("Full PSM IDs, modifications and mapping details"):
+                        st.dataframe(
+                            evidence_detail_rows(evidence), hide_index=True,
+                            use_container_width=True,
+                        )
+                    download_page(
+                        model, "event_evidence_page", evidence,
+                        "stg_stage34_1_evidence_"
+                        + hashlib.sha256(event_id.encode("utf-8")).hexdigest()[:10]
+                        + f"_page_{evidence_page}",
+                        {
+                            "site_id": site_id, "event_id": event_id,
+                            "event_class": event["end_class"],
+                            "page": evidence_page,
+                        },
+                    )
+                else:
+                    st.info("No evidence rows on this page.")
+
+                with st.expander("Technical provenance · original records"):
+                    st.caption(
+                        "Source IDs, mapping attributions and reported "
+                        "statuses are preserved. Each section is paginated; "
+                        "these are not necessarily all records for an event."
+                    )
+                    if st.checkbox("Load native provenance rows"):
+                        raw = model.evidence(
+                            event_id, offset=(evidence_page - 1) * 50,
+                        )
+                        st.dataframe(raw, hide_index=True,
+                                     use_container_width=True)
+                        st.markdown("**Original lineage (first 50 rows)**")
+                        st.dataframe(model.lineage(event_id), hide_index=True,
+                                     use_container_width=True)
+                        psm_ids = [r["psm_id"] for r in raw]
+                        rows = model.linked_rows("psm", "psm_id", psm_ids)
+                        st.markdown("**Upstream PSM**")
+                        st.dataframe(rows["rows"], hide_index=True,
+                                     use_container_width=True)
+                        if rows["truncated"]:
+                            st.warning("PSM lookup limited to 100 rows.")
+                        pf_ids = [r["peptidoform_id"] for r in evidence]
+                        pf = model.linked_rows(
+                            "peptidoform", "peptidoform_id", pf_ids
+                        )
+                        st.markdown("**Peptidoform**")
+                        st.dataframe(pf["rows"], hide_index=True,
+                                     use_container_width=True)
+
+if active_section == "Cleavage motifs":
+    st.header("Explore recorded cleavage motifs")
+    st.caption(
+        "A descriptive, site-weighted view of amino acids around observed "
+        "peptide boundaries. Each physical site is counted once for the "
+        "selected recorded class. No protease is assigned."
+    )
+    current = st.session_state["stage35_filters"]
+    # Stable widget identities: do not feed the changing committed profile as
+    # `value=` to anonymous text_input widgets. That causes every-second-submit
+    # behavior on some Streamlit versions when a default changes on rerun.
+    for state_key, initial in (
+        ("stage36_2_form_class", current.get("event_class")),
+        ("stage36_2_form_motif", current.get("motif") or ""),
+        ("stage36_2_form_protein", current.get("protein_query") or ""),
+        ("stage36_2_form_decoys", current.get("hide_decoys", True)),
+    ):
+        if state_key not in st.session_state:
+            st.session_state[state_key] = initial
+    with st.form("stage35_motif_search"):
+        col_a, col_b = st.columns(2)
+        class_values = [None] + motif_classes
+        motif_class = col_a.selectbox(
+            "Recorded event class", class_values,
+            key="stage36_2_form_class",
+            format_func=lambda cls: (
+                "All recorded classes (deduplicated sites)" if cls is None
+                else label_for_class(cls)
+            ),
+        )
+        motif_pattern = col_b.text_input(
+            "Bond-anchored motif (optional)",
+            key="stage36_2_form_motif", placeholder="e.g. F|S, F|X, F|!F",
+            help="Use | for the recorded cleavage bond. X means any single "
+                 "existing amino acid (including F in F|X). !F explicitly "
+                 "means any amino acid except F. At most four residue "
+                 "positions on each side.",
+        )
+        col_protein, col_decoy = st.columns(2)
+        motif_protein = col_protein.text_input(
+            "Protein accession or gene (optional)",
+            key="stage36_2_form_protein",
+            placeholder="e.g. KLK7",
+        )
+        motif_hide_decoys = col_decoy.checkbox(
+            "Hide explicitly marked decoys",
+            key="stage36_2_form_decoys",
+        )
+        motif_submit = st.form_submit_button(
+            "Build motif profile", type="primary", use_container_width=True,
+        )
+    st.caption(
+        "Motif notation: F|S = exact pair; F|X = F followed by any residue; "
+        "F|!F = F followed by any residue **except F**. "
+        "The `|` cleavage-bond marker is required. "
+        "For a one-sided search use `F|` or `|S`."
+    )
+    if motif_submit:
+        try:
+            submit_motif_profile(
+                st.session_state, event_class=motif_class,
+                motif=motif_pattern, protein_query=motif_protein,
+                hide_decoys=motif_hide_decoys,
+            )
+        except ValueError as exc:
+            st.error(f"Invalid motif: {exc}. The previous valid profile is retained.")
+        else:
+            st.success("Motif profile updated from the submitted fields.")
+    motif_filters = st.session_state["stage35_filters"]
+    st.caption(
+        "Applied profile: "
+        f'{motif_filters["event_class"] or "all classes"} · '
+        f'motif {motif_filters["motif"] or "unrestricted"} · '
+        f'protein {motif_filters["protein_query"] or "all"}. '
+        "These are the filters used for the results below."
+    )
+    try:
+        catalog = cached_motif_catalog(
+            db, digest, revision, motif_filters["event_class"],
+            motif_filters["protein_query"], motif_filters["motif"],
+            motif_filters["hide_decoys"],
+        )
+    except Exception as exc:
+        st.error(f"The motif profile could not be built: {exc}")
+        st.stop()
+
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Selected physical sites", catalog["n_selected_distinct_physical_sites"])
+    c2.metric("Complete P4–P4′ windows", catalog["n_full_window_sites"])
+    c3.metric("Source-scoped proteins", catalog["n_distinct_source_scoped_proteins"])
+    st.caption(
+        f'{catalog["n_candidate_sites_before_motif"]:,} candidate sites before motif matching. '
+        "The logo uses only sites with all four residues on both sides; "
+        "partial and terminal contexts remain available below."
+    )
+    status = catalog["context_status_counts"]
+    if any(key != "sequence_located" for key in status):
+        with st.expander("Sequence-context coverage and exclusions"):
+            st.dataframe(
+                [{"Recorded status": name, "Sites": number}
+                 for name, number in status.items()],
+                hide_index=True, use_container_width=True,
+            )
+    st.caption(
+        f'{catalog["n_partial_window_sites"]} sites have partial internal windows; '
+        f'{catalog["n_terminal_boundary_sites"]} are at native protein boundaries. '
+        "These are excluded from the complete-window logo."
+    )
+
+    if catalog["n_full_window_sites"]:
+        logo = frequency_logo_svg(
+            catalog["frequencies"], catalog["n_full_window_sites"],
+        )
+        # Native SVG images follow the container's aspect ratio. The former
+        # fixed-height iframe cropped the 0-axis and P-position labels at
+        # some browser widths and print scales.
+        st.image(logo, use_container_width=True)
+        st.caption(
+            "Frequency-scaled sequence logo: letter height is proportional "
+            "to its fraction among complete P4–P4′ windows. This is not an "
+            "information-content logo, an enrichment test or evidence of "
+            "specific protease activity."
+        )
+        st.download_button(
+            "Download sequence logo (SVG)", data=logo,
+            file_name="stg_stage35_1_sequence_logo.svg",
+            mime="image/svg+xml", key="stage35_1_logo_svg",
+        )
+        with st.expander("Exact amino-acid frequencies (all observed letters)"):
+            st.dataframe(
+                catalog["frequencies"], hide_index=True,
+                use_container_width=True,
+            )
+    else:
+        st.info(
+            "No complete eight-residue windows matched. Sites and context "
+            "statuses are still available below. Broaden the motif filter "
+            "or choose another event class."
+        )
+
+    if catalog["records"]:
+        st.download_button(
+            "Download motif sites + position frequencies (CSV + JSON ZIP)",
+            data=model.export_motif_zip(catalog),
+            file_name="stg_stage35_motif_profile.zip",
+            mime="application/zip", key="stage35_export",
+        )
+        st.caption(
+            "The ZIP contains four files: full matching site IDs and "
+            "position-frequency tables in CSV and JSON, with the source "
+            "SHA256, revision, scope and all active filters."
+        )
+        st.subheader("Matching recorded sites")
+        per_page = 25
+        n_pages = max(1, (len(catalog["records"]) + per_page - 1) // per_page)
+        if "stage35_page" not in st.session_state:
+            st.session_state["stage35_page"] = 1
+        st.session_state["stage35_page"] = min(
+            st.session_state["stage35_page"], n_pages,
+        )
+        result_page = int(st.number_input(
+            "Motif results page", min_value=1, max_value=n_pages,
+            step=1, key="stage35_page",
+        ))
+        this_page = catalog["records"][
+            (result_page - 1) * per_page:result_page * per_page
+        ]
+        st.dataframe(
+            motif_site_table_rows(this_page), hide_index=True,
+            use_container_width=True,
+        )
+        keyed = {row["site_id"]: row for row in this_page}
+        chosen_site = st.selectbox(
+            "Inspect a matching site and its original peptide evidence",
+            options=list(keyed),
+            format_func=lambda key: (
+                f'{keyed[key]["accession"] or "Unknown reference"} '
+                f'· bond {keyed[key]["bond0"]} · '
+                f'{keyed[key]["window_P4_P4p"] or keyed[key]["context_status"]}'
+            ),
+        )
+        chosen_row = keyed[chosen_site]
+        st.markdown("**Recorded protein and peptide context**")
+        st.write(chosen_row["accession"] or "Unknown protein accession")
+        st.write(chosen_row["description"] or "Source description unavailable")
+        st.code(chosen_row["window_P4_P4p"] or chosen_row["context_status"], language=None)
+        with st.expander("Full source identity"):
+            st.write("Site ID:", chosen_site)
+            st.write("Protein ID:", chosen_row["protein_id"])
+            st.write("Reference source ID:", chosen_row["reference_source_id"])
+            st.write("Bond coordinate (bond0):", chosen_row["bond0"])
+        n_linked = model.count_events_for_site(
+            chosen_site, event_class=motif_filters["event_class"],
+        )
+        event_page = int(st.number_input(
+            "Matching analytical events page", min_value=1,
+            max_value=max(1, (n_linked + 24) // 25), step=1,
+            key=f"stage35_event_page_{chosen_site}",
+        ))
+        linked_events = model.events_for_site(
+            chosen_site, event_class=motif_filters["event_class"],
+            limit=25, offset=(event_page - 1) * 25,
+        )
+        if linked_events:
+            event_by_id = {row["event_id"]: row for row in linked_events}
+            selected_event = st.selectbox(
+                "Inspect recorded event", options=list(event_by_id),
+                format_func=lambda key: (
+                    f'{label_for_class(event_by_id[key]["end_class"])} · '
+                    f'{event_by_id[key]["n_distinct_psm_ids"]} PSM IDs'
+                ),
+                key=f"stage35_event_{chosen_site}",
+            )
+            n_evidence = event_by_id[selected_event]["n_evidence_records"]
+            ev_page = int(st.number_input(
+                "Peptide evidence page", min_value=1,
+                max_value=max(1, (n_evidence + 49) // 50), step=1,
+                key=f"stage35_evidence_page_{selected_event}",
+            ))
+            linked_evidence = model.event_evidence_display(
+                selected_event, offset=(ev_page - 1) * 50,
+            )
+            st.dataframe(
+                evidence_table_rows(linked_evidence), hide_index=True,
+                use_container_width=True,
+            )
+            with st.expander("Full PSM IDs and mapping attributions"):
+                st.dataframe(
+                    evidence_detail_rows(linked_evidence), hide_index=True,
+                    use_container_width=True,
+                )
+            st.caption(
+                f"Showing evidence page {ev_page} of "
+                f"{max(1, (n_evidence + 49) // 50)}. "
+                "The primary cleavage-site tab also offers native lineage "
+                "and upstream source-record inspection."
+            )
+        else:
+            st.info("No event rows found for the selected class and site.")
+    else:
+        st.info("No recorded sites match the motif filter.")
+
+if active_section == "Background comparison":
+    st.header("Observed motifs vs protein-matched opportunities")
+    st.caption(
+        "Compare the observed P4–P4′ composition with all eligible internal "
+        "bond windows in the same source-scoped proteins. For each protein, "
+        "the expected contribution is weighted by that protein's number of "
+        "selected complete-window sites. Active motif constraints are applied "
+        "to the reference windows as well as the observed sites."
+    )
+    st.warning(
+        "Composition-only descriptive reference. Uniform internal bonds do "
+        "not model trypsin cleavage, MS peptide observability, sampling, or "
+        "protease specificity. Differences are not p-values or evidence for "
+        "endogenous proteolysis."
+    )
+    active = profile_signature(motif_filters)
+    st.write("**Active motif profile:**", {
+        "Recorded class": motif_filters["event_class"] or "All classes",
+        "Motif": motif_filters["motif"] or "Unrestricted",
+        "Protein search": motif_filters["protein_query"] or "All proteins",
+        "Hide decoys": motif_filters["hide_decoys"],
+    })
+    if st.button(
+        "Compute protein-matched opportunity reference",
+        type="primary", key="stage36_build_background",
+    ):
+        remember_background_request(st.session_state, motif_filters)
+
+    if not background_request_is_current(st.session_state, motif_filters):
+        st.info(
+            "Build the reference for the current motif filters. If you edit "
+            "the motif above, compute again to refresh the comparison."
+        )
+    else:
+        try:
+            background = cached_opportunity_comparison(
+                db, digest, revision, *active,
+            )
+        except Exception as exc:
+            st.error(f"Could not compute a matched opportunity reference: {exc}")
+        else:
+            st.caption(
+                "This comparison is retained for the active filters across "
+                "workspace switches. Recompute only after changing filters."
+            )
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Observed complete-window sites",
+                      background["n_observed_complete_sites"])
+            c2.metric("Matched source-scoped proteins",
+                      background["n_selected_source_scoped_proteins"])
+            c3.metric("Motif-eligible background bonds",
+                      f'{background["n_motif_constrained_opportunities"]:,}')
+            st.caption(
+                f'{background["n_all_internal_bond_opportunities"]:,} '
+                "total complete-window internal bonds before motif matching. "
+                f'{background["n_observed_partial_or_terminal_excluded"]:,} '
+                "partial or terminal observed windows excluded from both sides. "
+                "Expected residue counts are calculated exactly; no random "
+                "sampling, pseudocounts or hypothesis tests are used."
+            )
+            svg = composition_heatmap_svg(background)
+            if svg:
+                st.image(svg_for_streamlit(svg), use_container_width=True)
+                st.caption(
+                    "Each cell is the observed residue frequency minus its "
+                    "exact protein-matched opportunity frequency, in percentage "
+                    "points. Blue is relatively more frequent; orange is less. "
+                    "Fixed positions in a searched motif will normally be zero."
+                )
+                st.download_button(
+                    "Download comparison heatmap (SVG)", svg,
+                    file_name="stg_stage36_composition_difference.svg",
+                    mime="image/svg+xml", key="stage36_heatmap_svg",
+                )
+                st.subheader("Largest descriptive frequency differences")
+                st.dataframe(
+                    top_composition_shifts(background["comparison_rows"]),
+                    hide_index=True, use_container_width=True,
+                )
+                with st.expander("All positions and residues · exact quantities"):
+                    st.dataframe(
+                        background["comparison_rows"],
+                        hide_index=True, use_container_width=True,
+                    )
+                with st.expander("Protein contributions and opportunity counts"):
+                    st.dataframe(
+                        background["opportunity_proteins"],
+                        hide_index=True, use_container_width=True,
+                    )
+                st.download_button(
+                    "Download comparison + contributing sites + provenance (ZIP)",
+                    model.export_opportunity_zip(background),
+                    file_name="stg_stage36_opportunity_comparison.zip",
+                    mime="application/zip", key="stage36_export",
+                )
+                st.caption(
+                    "Seven files: position comparison, protein opportunities "
+                    "and full selected site IDs in CSV/JSON, plus the methods "
+                    "and source-hash manifest. Ratios are undefined where "
+                    "reference probability is zero; no smoothing is hidden."
+                )
+            else:
+                st.info("No complete windows to compare under these filters.")
+
+if active_section == "Study summary":
+    st.header("Study summary")
+    st.write("Dataset:", overview["dataset_scope"])
+    st.write("Evidence level:", overview["data_type"])
+    st.caption(
+        "Counts below describe recorded entities, not inferred biological "
+        "cleavage activity."
+    )
+    st.dataframe(
+        [{"Entity": name, "Records": count}
+         for name, count in sorted(counts.items())],
+        hide_index=True, use_container_width=True,
+    )
+    st.subheader("Recorded event classes")
+    st.dataframe(model.event_class_totals(), hide_index=True,
+                 use_container_width=True)
+    st.caption(
+        "Fully tryptic and other classes, when present, are retained "
+        "as recorded. They are not silently reclassified or excluded."
+    )
+
+if active_section == "Provenance & QC":
+    st.header("Source provenance and read-only checks")
+    st.write("Scientific revision:", overview["scientific_revision"])
+    st.write("Native SQLite SHA256:", overview["sqlite_sha256"])
+    st.write("Scientific inference:", overview["inferential_status"])
+
+    if st.button("Check recorded relationships"):
+        with st.spinner("Checking site, event, mapping and evidence links..."):
+            result = model.atlas.relation_audit()
+        st.dataframe(
+            [{"Check": key, "Violations": value}
+             for key, value in result.items()],
+            hide_index=True, use_container_width=True,
+        )
+        if all(value == 0 for value in result.values()):
+            st.success("No violations detected by the four checks.")
+        else:
+            st.error("At least one relationship check found violations.")
+
+    if st.button("Recheck SQLite file SHA256"):
+        with st.spinner("Reading the complete native file..."):
+            observed = sha256(db)
+        if observed == digest:
+            st.success("SQLite SHA256 matches the expected frozen bytes.")
+        else:
+            st.error("SQLite SHA256 mismatch: stop using this dataset.")
+
+    st.caption(
+        "The development UI does not write to the native SQLite database. "
+        "The full-file hash check is on demand to keep navigation responsive."
+    )
