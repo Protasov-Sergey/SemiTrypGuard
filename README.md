@@ -50,5 +50,5 @@ STG_PYTHON=python bash run_stage38_install_check.sh "$STG_DB" "$STG_SQLITE_SHA" 
 
 ## Referencing this work
 
-For a development report, cite the repository and the versioned Git tag `v0.1.0` once published. A formal manuscript or DOI is not claimed by this snapshot.
+For a development report, cite the repository and the versioned Git tag `v0.1.0` once published.
 
