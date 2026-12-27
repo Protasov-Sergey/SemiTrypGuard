@@ -1,9 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the associated publication when available."
+message: "If you use SemiTrypGuard Studio, please cite this software."
 title: "SemiTrypGuard Studio"
 type: software
 authors:
   - family-names: "Protasov"
     given-names: "Sergey"
 version: "1.0.0"
-# DRAFT: confirm author order, affiliations, ORCID, DOI, license and repository URL before publication.
+date-released: "2026-12-27"
+repository-code: "https://github.com/Protasov-Sergey/SemiTrypGuard"
+url: "https://github.com/Protasov-Sergey/SemiTrypGuard/releases/tag/v1.0.0"
+license: MIT

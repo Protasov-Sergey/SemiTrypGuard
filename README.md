@@ -1,41 +1,57 @@
-# SemiTrypGuard Studio v1.0.0
+# SemiTrypGuard Studio
 
-SemiTrypGuard Studio is a local application for studying semi-tryptic peptide
-identifications and interpreting physical cleavage sites in proteomics data.
-It brings together study management, sequence context, motif exploration,
-protease evidence, coverage, association matrices, networks and site-level
-inspection with exportable results.
+SemiTrypGuard Studio is a local application for mass spectrometry-based proteomics. It processes semi-tryptic peptide identifications, reconstructs physical cleavage sites and explores sequence context and protease-associated biological evidence.
+
+## Main functionality
+
+- Semi-tryptic peptide processing and physical cleavage site reconstruction.
+- Semi-N and semi-C classification.
+- Sequence context, motif analysis and reference-model comparison.
+- MEROPS-based protease evidence integration and coverage analysis.
+- Protease-substrate association matrices and network exploration.
+- Site-level inspection, result export and study management.
 
 ## Installation
 
-Download the platform archive from the repository's v1.0.0 release when
-published. Windows x64: extract the entire ZIP into a writable folder and
-double-click **SemiTrypGuard Studio.exe**. Linux x86_64: extract the archive,
-run `./Prepare.sh` once and then `./Start.sh`; open the loopback URL printed
-by the launcher. No system Python is required by these distributions.
-Linux acceptance was performed on the omics Arch Linux x86_64 host; other
-distributions and glibc versions have not been independently certified.
+Download [v1.0.0](https://github.com/Protasov-Sergey/SemiTrypGuard/releases/tag/v1.0.0) for your platform. Both packages include a Python runtime and an integrated synthetic tutorial.
 
-The integrated synthetic tutorial does not require external data. To explore
-the separate PXD049007 biological study, see [USER_GUIDE.md](USER_GUIDE.md).
-The benchmark is not embedded in either platform package.
+**Windows x64**
 
-## Scientific scope
+1. Download and extract the complete Windows ZIP to a writable folder.
+2. Run `SemiTrypGuard Studio.exe`.
 
-The tool accepts the documented IdentiPy–Scavager, FragPipe and Universal TSV
-v1 input contracts, with specified FASTA and search/protocol information.
-It is not a general-purpose search engine, does not recompute search-engine
-FDR, and does not infer a causal protease from an evidence association.
-See [SCIENTIFIC_METHODS.md](SCIENTIFIC_METHODS.md) and
-[DATA_PROVENANCE.md](DATA_PROVENANCE.md).
+**Linux x86_64**
 
-## Source and verification
+1. Download and extract the Linux archive.
+2. In the extracted SemiTrypGuard directory, run `./Prepare.sh` once, then `./Start.sh`.
+3. Open the displayed local address in your browser.
 
-The accepted application tree is preserved in `source/`. Its manifest and
-frozen scientific contract are in `validation/`. The Linux dependency list
-in the source records observed versions, not a fully hash-locked build.
-For normal use, prefer the tested packaged runtime. Release asset hashes
-are in `validation/RELEASE_ASSET_SHA256SUMS.txt`.
+Linux testing was performed on Arch Linux x86_64.
 
-See [CITATION.cff](CITATION.cff) for software citation metadata.
-Licensing and third-party attribution are documented separately.
+## Biological demonstration
+
+A precomputed study from ProteomeXchange dataset PXD049007 is available as a [separate download](https://github.com/Protasov-Sergey/SemiTrypGuard/releases/download/v1.0.0/SemiTrypGuard_PXD049007_Biological_Demo_v1.0.0.zip). Follow the [user guide](USER_GUIDE.md) to open it.
+
+## Input formats
+
+- IdentiPy–Scavager
+- FragPipe
+- Universal TSV v1
+
+Supply the corresponding identification files, search FASTA and documented search and digestion parameters.
+
+## Scope
+
+SemiTrypGuard analyzes peptide identifications under the supported tryptic digestion protocols and retains the distinction between physical cleavage sites, analytical events and supporting evidence. See [Scientific methods](SCIENTIFIC_METHODS.md) for definitions and evidence interpretation.
+
+## Verification
+
+Software verification records, frozen scientific component manifests, checksums and acceptance evidence are available in [validation/](validation/).
+
+## Citation
+
+Cite SemiTrypGuard Studio v1.0.0 using [CITATION.cff](CITATION.cff).
+
+[Repository](https://github.com/Protasov-Sergey/SemiTrypGuard) | [v1.0.0 release](https://github.com/Protasov-Sergey/SemiTrypGuard/releases/tag/v1.0.0)
+
+[License](LICENSE) | [Data rights](DATA_RIGHTS.md) | [Attribution](LICENSES_AND_ATTRIBUTION.md)

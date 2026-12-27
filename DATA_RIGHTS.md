@@ -1,31 +1,19 @@
-# Data rights and publication gate
+# Data rights
 
-**PUBLICATION_RIGHTS_STATUS: PENDING. Internal use only.**
+## PXD049007
 
-Technical verification is separate from rights clearance and owner approval.
+The precomputed demonstration study is publicly available as a separate [v1.0.0 release asset](https://github.com/Protasov-Sergey/SemiTrypGuard/releases/download/v1.0.0/SemiTrypGuard_PXD049007_Biological_Demo_v1.0.0.zip).
 
-PXD049007: verify the dataset-specific license, deposit terms, original
-publication citation, and rights for all derivative objects. ProteomeXchange
-and PRIDE landing pages are listed in DATA_PROVENANCE.md. A public accession
-does not by itself establish the rights to redistribute every derived file.
+Original dataset: ProteomeXchange PXD049007 ([ProteomeXchange](https://proteomecentral.proteomexchange.org/ui?pxid=PXD049007), [PRIDE](https://www.ebi.ac.uk/pride/archive/projects/PXD049007)). See [data provenance](DATA_PROVENANCE.md) for the analytical study and annotation sources.
 
-MEROPS: official availability and licensing information:
-https://www.ebi.ac.uk/merops/about/availability.shtml
-The exact source version, license notices and obligations for redistribution of
-the processed annotation, external substrate records, sequences, and other
-third-party content require review. Do not assume one source's license covers
-every record in annotation.zip or all database metadata.
+Dataset-specific reuse terms, rights for derived material, and the review of study metadata remain to be confirmed. Public release availability records distribution status, not completion of those reviews.
 
-The exact historical study can contain owner-specific paths or other private
-metadata. PRIVACY_REVIEW.json flags path-like patterns but is not a complete
-privacy audit. The original bytes must be preserved for internal acceptance.
-No private paths should be published without a separately verified,
-documented redaction/portability process.
+## MEROPS-derived annotations
 
-Before public GitHub publication: identify dataset license and applicable
-third-party rights, review annotation members and all study metadata, provide
-required attribution/notices and obtain explicit owner authorization.
-If an item cannot be redistributed, publish only an authorized subset or
-document how a reader obtains it independently. Do not advertise a truncated
-pack as the accepted five-file study. The full internal archive must not be
-uploaded pending review. No license is assigned by this engineering kit.
+The study includes processed annotations associated with the pinned MEROPS 12.6 reference. The applicable terms for the exact reference, derived annotations and external substrate records, including required notices and source availability where applicable, remain under review.
+
+See [MEROPS availability](https://www.ebi.ac.uk/merops/about/availability.shtml) and [licenses and attribution](LICENSES_AND_ATTRIBUTION.md).
+
+## Software
+
+The [MIT license](LICENSE) applies to the original SemiTrypGuard software. Third-party data and dependencies retain their respective terms.
