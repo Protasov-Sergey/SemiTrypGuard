@@ -1,0 +1,57 @@
+{
+  "summary": {
+    "site_count": 3210,
+    "target_site_count": 3210,
+    "site_mapping_status_counts": {
+      "exact_sequence_and_site": 304,
+      "accession_present_no_coordinate_match": 2606,
+      "no_cleavage_accession_match": 297,
+      "coordinate_candidate_unconfirmed": 3
+    },
+    "candidate_mapping_status_counts": {
+      "exact_sequence_and_site": 492,
+      "sequence_mismatch": 2,
+      "external_context_conflict": 3
+    },
+    "exact_sites": 304,
+    "exact_experimental_sites": 304,
+    "exact_experimental_physiological_sites": 90,
+    "exact_codes_present": 55,
+    "candidate_rows": 497,
+    "search_metadata_rows": 745,
+    "search_only_rows": 272,
+    "context_linked_rows": 473,
+    "context_positions_compared": 3707,
+    "context_disagreement_rows": 3,
+    "by_orientation": {
+      "semi_N": {
+        "target_sites": 2585,
+        "exact_sites": 250,
+        "exact_experimental_sites": 250,
+        "exact_experimental_physiological_sites": 69
+      },
+      "semi_C": {
+        "target_sites": 637,
+        "exact_sites": 60,
+        "exact_experimental_sites": 60,
+        "exact_experimental_physiological_sites": 23
+      }
+    }
+  },
+  "table_sha256": {
+    "sites.json": "8b12a252aacc78f981ac9a02d9dd5acc0fa487221328f4b6bd4d89a21414f0e0",
+    "sites.csv": "227dd3c6b5363f806393ef70ace08ff39bee31354e65795c69b427859b244d53",
+    "cleavage_candidates.json": "5ee12fb3bb0ad74f0c21c013ea33f7023db9cdf2d953017035afde6572741c95",
+    "cleavage_candidates.csv": "a3a219414e56956256bce533459680301f0bb060854ace38bf2b9f883245f463",
+    "search_metadata.json": "cfd0444b2974498a6a271dfef4d0ffb1cff4558fe257133f85851b1ab59d8696",
+    "search_metadata.csv": "1ae2449f03b10d12d61ed648d9e9a93bffcecf30329051bed2ca9cab4db97b3f",
+    "external_substrates.json": "4d1eea341e4eaef61348d52cb6cb7d48411e3272af6a14eb0d07d306c0ffec06",
+    "external_substrates.csv": "7dbe17a26b3b661930240a2592005f9fb0e43bb84ab0e509a6c1415daf1ea962",
+    "protease_codes.json": "a61c4368f8f1463f50ce7a47e3c329eeb7cf568498373f2daddcd0554f5ffb53",
+    "protease_codes.csv": "d05f0fd4b32fe4ee937e78b706c2828199a2ceb839d90867e503e0cad20c1c66",
+    "protease_names.json": "4ec17e47ba7c129596aee7b420834313d7890407dc4171a143cb5542498d6c70",
+    "protease_names.csv": "24ef41340b91010405609ee65d1672909a1305b153bcde7a6a7c39cd5ec10052",
+    "protease_summary.json": "1eae69a7c1fa53ae472f8e863534db6c2043896ebf715bd044dd96b84d691875",
+    "protease_summary.csv": "bcf29781bdf64e751986b14d07de7a0d89b25a5f85d4fb0c8f9c998977b7a966"
+  }
+}

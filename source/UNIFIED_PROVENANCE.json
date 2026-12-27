@@ -1,0 +1,386 @@
+{
+  "unified_identipy/atlas_reader.py": {
+    "generated_sha256": "cbcb743608dcd6c6f1a643289af594ca1bca9814e7849d0d7be3974725b47058",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/atlas_reader.py",
+    "source_sha256": "3ff7e008e9644bb26a4c603730c09715b2172b513f05af999905606d7db42171"
+  },
+  "unified_identipy/biological_reader.py": {
+    "generated_sha256": "31ae3084530bef460e892f3f9bebd3f83acb88b2ec690e22c5addcb0cd0b5b3c",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/biological_reader.py",
+    "source_sha256": "921bff4a4a4059115a642c0a4a23e7f5b2d1a1a009e5ae9e4e35841d06da52b7"
+  },
+  "unified_identipy/biological_viewmodel.py": {
+    "generated_sha256": "10141ea53cbcea52323332ac1d9ff62e2c7729854c59b2db464057bcd08d0a46",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/biological_viewmodel.py",
+    "source_sha256": "e3b4bbf45462b81fa682c6158a7427a43d23e4a86896b6be307408ad7f8e8204"
+  },
+  "unified_identipy/native_reader.py": {
+    "generated_sha256": "57e72a23d7b1a9d5d7fb580d3d2ad194ce2b2c9ef4811d7da4c23ee909831ace",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/product_ui/native_reader.py",
+    "source_sha256": "57e72a23d7b1a9d5d7fb580d3d2ad194ce2b2c9ef4811d7da4c23ee909831ace"
+  },
+  "unified_identipy/stage34_1_presentation.py": {
+    "generated_sha256": "1293245aacbab03d9456fd7c4d53c604b0f1d35d697cb76c959e297866d3a778",
+    "kind": "viewer_adapter",
+    "source": "components/stage50_import_20261212/stage34_1_presentation.py",
+    "source_sha256": "e3121a684aa0b2f014370ad1526d9ae42ec9dd286e2ad401e83aee9b3b11b0a1"
+  },
+  "unified_identipy/stage34_presentation.py": {
+    "generated_sha256": "901b769e71aaaf3a77a07ac282192856a5026b05ff79c8e6ff2d35af45493104",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage34_presentation.py",
+    "source_sha256": "901b769e71aaaf3a77a07ac282192856a5026b05ff79c8e6ff2d35af45493104"
+  },
+  "unified_identipy/stage34_reader.py": {
+    "generated_sha256": "564de760662e4846d234dc0a8d8b12b7e906b8764ed4837077e87bcd7324f2d3",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage34_reader.py",
+    "source_sha256": "947a3195b778ef075f7ddbe07db64333490ea6e650f8a7905f40d0bea0b812aa"
+  },
+  "unified_identipy/stage34_viewmodel.py": {
+    "generated_sha256": "e02aa440eade7cbc8a6c2fffd384941f335235227aef48b7a7e102bdc24991f6",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage34_viewmodel.py",
+    "source_sha256": "a16409f2661beee09af4ff310b09590e4e4efa1a5a463bbfe1cc2584c04d9ba1"
+  },
+  "unified_identipy/stage35_presentation.py": {
+    "generated_sha256": "ae1550222e0cad4096f2b0ea562143b9602de2888e9bfb67a16964e5d96cb1b0",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage35_presentation.py",
+    "source_sha256": "cb075eae508d552b226c08ca6803df23c631b6155b0f8a91a40872674e937561"
+  },
+  "unified_identipy/stage35_reader.py": {
+    "generated_sha256": "8928a649f73ef314199e8b45ce89d4ac58b1ef3b15f5a99ce7e64028ab1d3f8e",
+    "kind": "streamed_catalog_adapter",
+    "source": "components/stage50_import_20261212/stage35_reader.py",
+    "source_sha256": "025dd1c5221db4ec56504e22633f638d4a4f0f79ef02c72ac21e8ad68ec2069a"
+  },
+  "unified_identipy/stage35_viewmodel.py": {
+    "generated_sha256": "8a0120b0d0d944671184a6ffad1418be06c8196fb69b33bfe55c86fe7cfe2263",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage35_viewmodel.py",
+    "source_sha256": "c0edf215f4be877e1e217917de0852d8bfc66b5bf3c183706559e58f23400d1a"
+  },
+  "unified_identipy/stage36_2_state.py": {
+    "generated_sha256": "5086d6d615abe4726760f493f1d81f6004625c4ef8e5f23c2655dc28afb2c778",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage36_2_state.py",
+    "source_sha256": "5ee016f9c418537ce9d78ca2b2feeade92b571fbf06e50b4ead311294aaee6e0"
+  },
+  "unified_identipy/stage36_presentation.py": {
+    "generated_sha256": "7bbe6dcb136e1442fece12582eac165acb5825d05db23badb3cab2e15f5d054b",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage36_presentation.py",
+    "source_sha256": "89cea077a5f706626f16af3ebe5f423135d250b066a589fb6ccabfeadf7660fe"
+  },
+  "unified_identipy/stage36_reader.py": {
+    "generated_sha256": "c7248dad5b37a75a5a680f177cb09da25d38138f8177450eeb056098860a7c12",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage36_reader.py",
+    "source_sha256": "3577c4c06eb87daad05fe3dcfa90650d77e0dfa87befbeea6200dd1c21155bca"
+  },
+  "unified_identipy/stage36_viewmodel.py": {
+    "generated_sha256": "9c7d27b004447caed55d83e955e027c5fac11e3fe63a5f100e69a0a02f7ee79e",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/product_ui/stage36_viewmodel.py",
+    "source_sha256": "96ddd04045aabc1d44bd67f9e0e9318582ed71ee9aac3416c10a27b3a3f47ff0"
+  },
+  "unified_identipy/stage37_presentation.py": {
+    "generated_sha256": "b0ea7483111d592f3ad0b9ce2409a090a9946e1f4211a67ccf126cb5117addbc",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage37_presentation.py",
+    "source_sha256": "d7dc3427ca95b3324cf006347d39d86d3fa7b00fd9b7c8a61c4098ce093823f8"
+  },
+  "unified_identipy/stage37_reader.py": {
+    "generated_sha256": "22ce3291341461a282508ab7e556723694a447fb6ae157f26313b9c19826b01b",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage37_reader.py",
+    "source_sha256": "6b0aedd1ed6c410b5308ae437bc854d770fa3f34fec83fdc26ca8586b8308b51"
+  },
+  "unified_identipy/stage37_viewmodel.py": {
+    "generated_sha256": "7033315481910c81cebbbbfe07067f10b0e26fe569cbcda03181e4ed4c13708b",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/product_ui/stage37_viewmodel.py",
+    "source_sha256": "73016732c61c1cd7d1dcd75ec3ede0d110aaf36659271d1a8f802434630eddde"
+  },
+  "unified_identipy/stage38_preflight.py": {
+    "generated_sha256": "2fcdbd09a7add0cf0b396ecf14393b25519b0571333d91fec9b8afbbcc24885e",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage38_preflight.py",
+    "source_sha256": "01f9b3794eed7fc31ef65b42e173304b6946dda879297d960022497b655a7fdf"
+  },
+  "unified_identipy/stage38_presentation.py": {
+    "generated_sha256": "841d784732029ea20ec4cab3d17b3486db80c8978dc21f79f40c2a54313460e2",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage38_presentation.py",
+    "source_sha256": "a7a4a84fb7a92f30e53e8a0008d1717329f9806b01ce3be66d88743ff2930c32"
+  },
+  "unified_identipy/stage38_reader.py": {
+    "generated_sha256": "5d0f8d442bf31fe1f6d49d5b1696d84a69bdc71a097036cda76e51a2f97420ca",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage38_reader.py",
+    "source_sha256": "764f4fb080e2139855d8fe385d18f8bbfa814a7e6f75e71bdf04162d6f4fe6dd"
+  },
+  "unified_identipy/stage38_viewmodel.py": {
+    "generated_sha256": "c8895b5071f1472bc91be6207ff8c5909eb09badc03231cd9c44b45990261e37",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/product_ui/stage38_viewmodel.py",
+    "source_sha256": "21adbb3ca090ee40552e2195ece17ab56ba92600d383207d1bb9ffb4a2d59ae6"
+  },
+  "unified_identipy/stage39_analysis.py": {
+    "generated_sha256": "b30dd70b57a72959ef7ec6d3a2a0611099cca7826562979c1aab5daf7ffb3b21",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage39_analysis.py",
+    "source_sha256": "2e1df543ba2a0bb3e8202c962292ef31b4d88d5f85dbbc5c2598880176d247b4"
+  },
+  "unified_identipy/stage39_ui.py": {
+    "generated_sha256": "226a69f9c9f65dbdc28cddd5345e70c39fe08ae2cef8387e006a2837a46c700a",
+    "kind": "viewer_adapter",
+    "source": "components/stage50_import_20261212/stage39_ui.py",
+    "source_sha256": "72c7d7a69a97fefbf39bd44e2c7c80ea47b7c370f9f5e0e20015b83c9d7651e1"
+  },
+  "unified_identipy/stage40_sources.py": {
+    "generated_sha256": "ce263fce607eb6c19c205f705e0698724e6b790f28f053052874fab5e6d83439",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage40_sources.py",
+    "source_sha256": "ae2190af543ede6f9e49a9c04f302bf2395a591d5dd4bf64c04c727ffd0c4965"
+  },
+  "unified_identipy/stage41_1_merops.py": {
+    "generated_sha256": "ffe04729634d43ce6876e3acce55d3f417ea207b4d44131b3016ce9a05845fce",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage41_1_merops.py",
+    "source_sha256": "b0241313ce2e5edc9c9daa29ca01cd05131b94311b2e2be9bf556f51fbde36ce"
+  },
+  "unified_identipy/stage41_2_context.py": {
+    "generated_sha256": "2cfb94751eda53b69516ce8751aeb599ac34bf4d637271c1be73bfc9dbb756a7",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage41_2_context.py",
+    "source_sha256": "82cc79a86848915bdf187198df207ffb39c15bf5f5b50630cdd708cf37d6be45"
+  },
+  "unified_identipy/stage41_2_merops.py": {
+    "generated_sha256": "e582c9c34a825495ad3f7a8cbf265df6bd467d6b81ddb5106755fedddecd759a",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage41_2_merops.py",
+    "source_sha256": "b21af28fa608c16cb80aafcb853fd96b478ca57eb182ccc6394a2fbd3a7c5eb3"
+  },
+  "unified_identipy/stage41_2_ui.py": {
+    "generated_sha256": "7eaabbf4ec7994fd0d3c301e69e7e1c31af320ab3b375cac40e5ee6ce781f532",
+    "kind": "viewer_adapter",
+    "source": "components/stage50_import_20261212/stage41_2_ui.py",
+    "source_sha256": "0a3db08780a564dc3755d34baa9ade3d3686fa7ec9885307e8565d77ba547564"
+  },
+  "unified_identipy/stage41_merops.py": {
+    "generated_sha256": "fdb51cc19babb828394710e5171c1759ea59ceadcc6f3e395ec75fa9c570960b",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage41_merops.py",
+    "source_sha256": "d588d77af63de47836abe6568ededb009b3c189a288fe00d7d33e666cf412d9a"
+  },
+  "unified_identipy/studio_app_stage50.py": {
+    "generated_sha256": "1e662a166c8800d1a5d4ea4a54f8e3685c58df8347bc5e9241ad14c60b125620",
+    "kind": "viewer_adapter",
+    "source": "components/stage50_import_20261212/product_ui/studio_app_stage50.py",
+    "source_sha256": "06c104a3fd2720b21fbf991ddfdf1a8366c15481a004b4ed9cba0a6f46898c13"
+  },
+  "unified_identipy/studio_viewmodel.py": {
+    "generated_sha256": "b21e4a921ca494158abe9fe062e8b43b6bca2c490ac751a98800ed74f3bf73f5",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/product_ui/studio_viewmodel.py",
+    "source_sha256": "dde371ed00bdf5c8285b1803ed05d94095d66c1b15b019cb3ff07e09036449b8"
+  },
+  "unified_native/atlas_reader.py": {
+    "generated_sha256": "cbcb743608dcd6c6f1a643289af594ca1bca9814e7849d0d7be3974725b47058",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/atlas_reader.py",
+    "source_sha256": "3ff7e008e9644bb26a4c603730c09715b2172b513f05af999905606d7db42171"
+  },
+  "unified_native/biological_reader.py": {
+    "generated_sha256": "31ae3084530bef460e892f3f9bebd3f83acb88b2ec690e22c5addcb0cd0b5b3c",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/biological_reader.py",
+    "source_sha256": "921bff4a4a4059115a642c0a4a23e7f5b2d1a1a009e5ae9e4e35841d06da52b7"
+  },
+  "unified_native/biological_viewmodel.py": {
+    "generated_sha256": "10141ea53cbcea52323332ac1d9ff62e2c7729854c59b2db464057bcd08d0a46",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/biological_viewmodel.py",
+    "source_sha256": "e3b4bbf45462b81fa682c6158a7427a43d23e4a86896b6be307408ad7f8e8204"
+  },
+  "unified_native/native_reader.py": {
+    "generated_sha256": "57e72a23d7b1a9d5d7fb580d3d2ad194ce2b2c9ef4811d7da4c23ee909831ace",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/product_ui/native_reader.py",
+    "source_sha256": "57e72a23d7b1a9d5d7fb580d3d2ad194ce2b2c9ef4811d7da4c23ee909831ace"
+  },
+  "unified_native/stage34_1_presentation.py": {
+    "generated_sha256": "1293245aacbab03d9456fd7c4d53c604b0f1d35d697cb76c959e297866d3a778",
+    "kind": "viewer_adapter",
+    "source": "components/stage50_import_20261212/stage34_1_presentation.py",
+    "source_sha256": "e3121a684aa0b2f014370ad1526d9ae42ec9dd286e2ad401e83aee9b3b11b0a1"
+  },
+  "unified_native/stage34_presentation.py": {
+    "generated_sha256": "901b769e71aaaf3a77a07ac282192856a5026b05ff79c8e6ff2d35af45493104",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage34_presentation.py",
+    "source_sha256": "901b769e71aaaf3a77a07ac282192856a5026b05ff79c8e6ff2d35af45493104"
+  },
+  "unified_native/stage34_reader.py": {
+    "generated_sha256": "564de760662e4846d234dc0a8d8b12b7e906b8764ed4837077e87bcd7324f2d3",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage34_reader.py",
+    "source_sha256": "947a3195b778ef075f7ddbe07db64333490ea6e650f8a7905f40d0bea0b812aa"
+  },
+  "unified_native/stage34_viewmodel.py": {
+    "generated_sha256": "e02aa440eade7cbc8a6c2fffd384941f335235227aef48b7a7e102bdc24991f6",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage34_viewmodel.py",
+    "source_sha256": "a16409f2661beee09af4ff310b09590e4e4efa1a5a463bbfe1cc2584c04d9ba1"
+  },
+  "unified_native/stage35_presentation.py": {
+    "generated_sha256": "ae1550222e0cad4096f2b0ea562143b9602de2888e9bfb67a16964e5d96cb1b0",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage35_presentation.py",
+    "source_sha256": "cb075eae508d552b226c08ca6803df23c631b6155b0f8a91a40872674e937561"
+  },
+  "unified_native/stage35_reader.py": {
+    "generated_sha256": "8928a649f73ef314199e8b45ce89d4ac58b1ef3b15f5a99ce7e64028ab1d3f8e",
+    "kind": "streamed_catalog_adapter",
+    "source": "components/stage50_import_20261212/stage35_reader.py",
+    "source_sha256": "025dd1c5221db4ec56504e22633f638d4a4f0f79ef02c72ac21e8ad68ec2069a"
+  },
+  "unified_native/stage35_viewmodel.py": {
+    "generated_sha256": "8a0120b0d0d944671184a6ffad1418be06c8196fb69b33bfe55c86fe7cfe2263",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage35_viewmodel.py",
+    "source_sha256": "c0edf215f4be877e1e217917de0852d8bfc66b5bf3c183706559e58f23400d1a"
+  },
+  "unified_native/stage36_2_state.py": {
+    "generated_sha256": "5086d6d615abe4726760f493f1d81f6004625c4ef8e5f23c2655dc28afb2c778",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage36_2_state.py",
+    "source_sha256": "5ee016f9c418537ce9d78ca2b2feeade92b571fbf06e50b4ead311294aaee6e0"
+  },
+  "unified_native/stage36_presentation.py": {
+    "generated_sha256": "7bbe6dcb136e1442fece12582eac165acb5825d05db23badb3cab2e15f5d054b",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage36_presentation.py",
+    "source_sha256": "89cea077a5f706626f16af3ebe5f423135d250b066a589fb6ccabfeadf7660fe"
+  },
+  "unified_native/stage36_reader.py": {
+    "generated_sha256": "c7248dad5b37a75a5a680f177cb09da25d38138f8177450eeb056098860a7c12",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage36_reader.py",
+    "source_sha256": "3577c4c06eb87daad05fe3dcfa90650d77e0dfa87befbeea6200dd1c21155bca"
+  },
+  "unified_native/stage36_viewmodel.py": {
+    "generated_sha256": "9c7d27b004447caed55d83e955e027c5fac11e3fe63a5f100e69a0a02f7ee79e",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/product_ui/stage36_viewmodel.py",
+    "source_sha256": "96ddd04045aabc1d44bd67f9e0e9318582ed71ee9aac3416c10a27b3a3f47ff0"
+  },
+  "unified_native/stage37_presentation.py": {
+    "generated_sha256": "b0ea7483111d592f3ad0b9ce2409a090a9946e1f4211a67ccf126cb5117addbc",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage37_presentation.py",
+    "source_sha256": "d7dc3427ca95b3324cf006347d39d86d3fa7b00fd9b7c8a61c4098ce093823f8"
+  },
+  "unified_native/stage37_reader.py": {
+    "generated_sha256": "d214a3eda999818467ab8eeae873f33e53cdf660990d4dba9fa45b214aeb5953",
+    "kind": "relative_import_only",
+    "source": "components/stage50_1_native/universal_ui/stage37_reader.py",
+    "source_sha256": "4e8c2ca7be96332cc89860c6faac588d1937631d44a75a47999fd52693c5b5fc"
+  },
+  "unified_native/stage37_viewmodel.py": {
+    "generated_sha256": "7033315481910c81cebbbbfe07067f10b0e26fe569cbcda03181e4ed4c13708b",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/product_ui/stage37_viewmodel.py",
+    "source_sha256": "73016732c61c1cd7d1dcd75ec3ede0d110aaf36659271d1a8f802434630eddde"
+  },
+  "unified_native/stage38_preflight.py": {
+    "generated_sha256": "2fcdbd09a7add0cf0b396ecf14393b25519b0571333d91fec9b8afbbcc24885e",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage38_preflight.py",
+    "source_sha256": "01f9b3794eed7fc31ef65b42e173304b6946dda879297d960022497b655a7fdf"
+  },
+  "unified_native/stage38_presentation.py": {
+    "generated_sha256": "841d784732029ea20ec4cab3d17b3486db80c8978dc21f79f40c2a54313460e2",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage38_presentation.py",
+    "source_sha256": "a7a4a84fb7a92f30e53e8a0008d1717329f9806b01ce3be66d88743ff2930c32"
+  },
+  "unified_native/stage38_reader.py": {
+    "generated_sha256": "5d0f8d442bf31fe1f6d49d5b1696d84a69bdc71a097036cda76e51a2f97420ca",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage38_reader.py",
+    "source_sha256": "764f4fb080e2139855d8fe385d18f8bbfa814a7e6f75e71bdf04162d6f4fe6dd"
+  },
+  "unified_native/stage38_viewmodel.py": {
+    "generated_sha256": "c8895b5071f1472bc91be6207ff8c5909eb09badc03231cd9c44b45990261e37",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/product_ui/stage38_viewmodel.py",
+    "source_sha256": "21adbb3ca090ee40552e2195ece17ab56ba92600d383207d1bb9ffb4a2d59ae6"
+  },
+  "unified_native/stage39_analysis.py": {
+    "generated_sha256": "b30dd70b57a72959ef7ec6d3a2a0611099cca7826562979c1aab5daf7ffb3b21",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage39_analysis.py",
+    "source_sha256": "2e1df543ba2a0bb3e8202c962292ef31b4d88d5f85dbbc5c2598880176d247b4"
+  },
+  "unified_native/stage39_ui.py": {
+    "generated_sha256": "470077a759491086c819a3da7528c1b09fd42fcdab7e65143c78de47f1eac862",
+    "kind": "viewer_adapter",
+    "source": "components/stage50_1_native/universal_ui/stage39_ui.py",
+    "source_sha256": "a7af0bd821a0e191b2d9d9a833931d8ca17e09f3391fe0e4c23ddecb2ba3738a"
+  },
+  "unified_native/stage40_sources.py": {
+    "generated_sha256": "ce263fce607eb6c19c205f705e0698724e6b790f28f053052874fab5e6d83439",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage40_sources.py",
+    "source_sha256": "ae2190af543ede6f9e49a9c04f302bf2395a591d5dd4bf64c04c727ffd0c4965"
+  },
+  "unified_native/stage41_1_merops.py": {
+    "generated_sha256": "ffe04729634d43ce6876e3acce55d3f417ea207b4d44131b3016ce9a05845fce",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage41_1_merops.py",
+    "source_sha256": "b0241313ce2e5edc9c9daa29ca01cd05131b94311b2e2be9bf556f51fbde36ce"
+  },
+  "unified_native/stage41_2_context.py": {
+    "generated_sha256": "2cfb94751eda53b69516ce8751aeb599ac34bf4d637271c1be73bfc9dbb756a7",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage41_2_context.py",
+    "source_sha256": "82cc79a86848915bdf187198df207ffb39c15bf5f5b50630cdd708cf37d6be45"
+  },
+  "unified_native/stage41_2_merops.py": {
+    "generated_sha256": "e582c9c34a825495ad3f7a8cbf265df6bd467d6b81ddb5106755fedddecd759a",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage41_2_merops.py",
+    "source_sha256": "b21af28fa608c16cb80aafcb853fd96b478ca57eb182ccc6394a2fbd3a7c5eb3"
+  },
+  "unified_native/stage41_2_ui.py": {
+    "generated_sha256": "7eaabbf4ec7994fd0d3c301e69e7e1c31af320ab3b375cac40e5ee6ce781f532",
+    "kind": "viewer_adapter",
+    "source": "components/stage50_import_20261212/stage41_2_ui.py",
+    "source_sha256": "0a3db08780a564dc3755d34baa9ade3d3686fa7ec9885307e8565d77ba547564"
+  },
+  "unified_native/stage41_merops.py": {
+    "generated_sha256": "fdb51cc19babb828394710e5171c1759ea59ceadcc6f3e395ec75fa9c570960b",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/stage41_merops.py",
+    "source_sha256": "d588d77af63de47836abe6568ededb009b3c189a288fe00d7d33e666cf412d9a"
+  },
+  "unified_native/studio_app_universal.py": {
+    "generated_sha256": "778196678a89e0dbb5a7d18e45df6fdb0e6e1c07e1405e12749accb0390af875",
+    "kind": "viewer_adapter",
+    "source": "components/stage50_1_native/universal_ui/studio_app_universal.py",
+    "source_sha256": "bf5dd54e7757f303530caacd9063b8b72c45556d220a44ff236f82986d73086e"
+  },
+  "unified_native/studio_viewmodel.py": {
+    "generated_sha256": "b21e4a921ca494158abe9fe062e8b43b6bca2c490ac751a98800ed74f3bf73f5",
+    "kind": "relative_import_only",
+    "source": "components/stage50_import_20261212/product_ui/studio_viewmodel.py",
+    "source_sha256": "dde371ed00bdf5c8285b1803ed05d94095d66c1b15b019cb3ff07e09036449b8"
+  }
+}

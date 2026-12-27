@@ -1,0 +1,328 @@
+{
+  "advanced_settings": {
+    "allow_initiator_m_clip": true,
+    "allow_preproline": true,
+    "match_tryptic_proximity": true,
+    "max_length": 50,
+    "max_missed_cleavages": 2,
+    "min_length": 7,
+    "require_nontryptic_boundary": true
+  },
+  "advanced_summary": [
+    {
+      "allow_initiator_m_clip": true,
+      "allow_preproline": true,
+      "difference_pp": 1.1485019573409958,
+      "distinct_windows": 16,
+      "eligible_sites": 1071,
+      "event_class": "semi_N",
+      "excluded_sites": 0,
+      "expected_fraction": 0.0034542894835461586,
+      "expected_weight": 3.6995440368779358,
+      "full_window_sites": 1071,
+      "match_tryptic_proximity": true,
+      "max_length": 50,
+      "max_missed_cleavages": 2,
+      "min_length": 7,
+      "motif": "F|S",
+      "motif_proteins": 16,
+      "observed_expected_ratio": 4.324857290657495,
+      "observed_fraction": 0.014939309056956116,
+      "observed_sites": 16,
+      "reference_bonds": 171528,
+      "require_nontryptic_boundary": true,
+      "scenario": "baseline",
+      "top_protein_fraction": 0.0625,
+      "top_window_fraction": 0.0625
+    },
+    {
+      "allow_initiator_m_clip": true,
+      "allow_preproline": true,
+      "difference_pp": 3.6822910824177835,
+      "distinct_windows": 9,
+      "eligible_sites": 223,
+      "event_class": "semi_C",
+      "excluded_sites": 0,
+      "expected_fraction": 0.0035358335704410004,
+      "expected_weight": 0.7884908862083431,
+      "full_window_sites": 223,
+      "match_tryptic_proximity": true,
+      "max_length": 50,
+      "max_missed_cleavages": 2,
+      "min_length": 7,
+      "motif": "F|S",
+      "motif_proteins": 9,
+      "observed_expected_ratio": 11.414209291978967,
+      "observed_fraction": 0.04035874439461883,
+      "observed_sites": 9,
+      "reference_bonds": 37559,
+      "require_nontryptic_boundary": true,
+      "scenario": "baseline",
+      "top_protein_fraction": 0.1111111111111111,
+      "top_window_fraction": 0.1111111111111111
+    },
+    {
+      "allow_initiator_m_clip": true,
+      "allow_preproline": false,
+      "difference_pp": 1.056562927823929,
+      "distinct_windows": 15,
+      "eligible_sites": 1070,
+      "event_class": "semi_N",
+      "excluded_sites": 1,
+      "expected_fraction": 0.003453062310545758,
+      "expected_weight": 3.6947766722839614,
+      "full_window_sites": 1071,
+      "match_tryptic_proximity": true,
+      "max_length": 50,
+      "max_missed_cleavages": 2,
+      "min_length": 7,
+      "motif": "F|S",
+      "motif_proteins": 15,
+      "observed_expected_ratio": 4.059785294337589,
+      "observed_fraction": 0.014018691588785047,
+      "observed_sites": 15,
+      "reference_bonds": 175440,
+      "require_nontryptic_boundary": true,
+      "scenario": "toggle_KR_before_P",
+      "top_protein_fraction": 0.06666666666666667,
+      "top_window_fraction": 0.06666666666666667
+    },
+    {
+      "allow_initiator_m_clip": true,
+      "allow_preproline": false,
+      "difference_pp": 3.6860180539300744,
+      "distinct_windows": 9,
+      "eligible_sites": 223,
+      "event_class": "semi_C",
+      "excluded_sites": 0,
+      "expected_fraction": 0.00349856385531809,
+      "expected_weight": 0.780179739735934,
+      "full_window_sites": 223,
+      "match_tryptic_proximity": true,
+      "max_length": 50,
+      "max_missed_cleavages": 2,
+      "min_length": 7,
+      "motif": "F|S",
+      "motif_proteins": 9,
+      "observed_expected_ratio": 11.535803279185657,
+      "observed_fraction": 0.04035874439461883,
+      "observed_sites": 9,
+      "reference_bonds": 38869,
+      "require_nontryptic_boundary": true,
+      "scenario": "toggle_KR_before_P",
+      "top_protein_fraction": 0.1111111111111111,
+      "top_window_fraction": 0.1111111111111111
+    },
+    {
+      "allow_initiator_m_clip": true,
+      "allow_preproline": true,
+      "difference_pp": 1.1501191955000558,
+      "distinct_windows": 16,
+      "eligible_sites": 1071,
+      "event_class": "semi_N",
+      "excluded_sites": 0,
+      "expected_fraction": 0.003438117101955558,
+      "expected_weight": 3.6822234161944025,
+      "full_window_sites": 1071,
+      "match_tryptic_proximity": false,
+      "max_length": 50,
+      "max_missed_cleavages": 2,
+      "min_length": 7,
+      "motif": "F|S",
+      "motif_proteins": 16,
+      "observed_expected_ratio": 4.345200763656021,
+      "observed_fraction": 0.014939309056956116,
+      "observed_sites": 16,
+      "reference_bonds": 377462,
+      "require_nontryptic_boundary": true,
+      "scenario": "toggle_proximity",
+      "top_protein_fraction": 0.0625,
+      "top_window_fraction": 0.0625
+    },
+    {
+      "allow_initiator_m_clip": true,
+      "allow_preproline": true,
+      "difference_pp": 3.7269291860871077,
+      "distinct_windows": 9,
+      "eligible_sites": 223,
+      "event_class": "semi_C",
+      "excluded_sites": 0,
+      "expected_fraction": 0.003089452533747761,
+      "expected_weight": 0.6889479150257507,
+      "full_window_sites": 223,
+      "match_tryptic_proximity": false,
+      "max_length": 50,
+      "max_missed_cleavages": 2,
+      "min_length": 7,
+      "motif": "F|S",
+      "motif_proteins": 9,
+      "observed_expected_ratio": 13.063396816671705,
+      "observed_fraction": 0.04035874439461883,
+      "observed_sites": 9,
+      "reference_bonds": 80788,
+      "require_nontryptic_boundary": true,
+      "scenario": "toggle_proximity",
+      "top_protein_fraction": 0.1111111111111111,
+      "top_window_fraction": 0.1111111111111111
+    }
+  ],
+  "control": {
+    "counts": {
+      "attribution": 52886,
+      "audit": 52886,
+      "confidence": 0,
+      "event": 34771,
+      "evidence": 52886,
+      "lineage": 52886,
+      "mapping": 37832,
+      "protein": 40958,
+      "psm": 52886,
+      "run": 1,
+      "scv_row": 0,
+      "site": 34771,
+      "source": 2,
+      "universal_alternative": 8793,
+      "universal_identification": 52886
+    },
+    "event_classes": {
+      "fully_tryptic_control": 34174,
+      "native_terminus_control": 597
+    },
+    "proof": {
+      "events": 34771,
+      "evidence_by_class": {
+        "fully_tryptic_control": 51970,
+        "native_terminus_control": 916
+      },
+      "rows": 52886,
+      "scientific_projection_sha256": "1a3808a3536dd2a48334836a4da38af195bf7cc8b0cb3f0e5e052e10de68ae78",
+      "semi_sites": 0,
+      "sites": 34771,
+      "status": "PASS",
+      "statuses": {
+        "alternative_IL_only": 390,
+        "alternative_exact": 8403,
+        "primary_concordant": 52886,
+        "rows": 52886
+      }
+    },
+    "revision": "e51c34d047763cf1e7119723ea26f5d042a76049611f17a790ce2275fcf4182a",
+    "semi_sites": 0
+  },
+  "direct": {
+    "counts": {
+      "attribution": 106567,
+      "audit": 106567,
+      "confidence": 0,
+      "event": 40223,
+      "evidence": 106369,
+      "lineage": 106567,
+      "mapping": 46273,
+      "protein": 40958,
+      "psm": 106567,
+      "run": 2,
+      "scv_row": 0,
+      "site": 40204,
+      "source": 3,
+      "universal_alternative": 19842,
+      "universal_identification": 106567
+    },
+    "event_classes": {
+      "fully_tryptic_control": 38234,
+      "native_terminus_control": 660,
+      "semi_C": 232,
+      "semi_N": 1097
+    },
+    "proof": {
+      "events": 40223,
+      "evidence_by_class": {
+        "fully_tryptic_control": 102170,
+        "native_terminus_control": 1787,
+        "semi_C": 425,
+        "semi_N": 1987
+      },
+      "rows": 106567,
+      "scientific_projection_sha256": "6d92ea74a131305685102314412cd3a1ecc177893ee587468d5996072c3675fc",
+      "semi_sites": 1310,
+      "sites": 40204,
+      "status": "PASS",
+      "statuses": {
+        "alternative_IL_only": 1140,
+        "alternative_exact": 18702,
+        "primary_concordant": 106369,
+        "primary_ntt_disagreement": 198,
+        "rows": 106567
+      }
+    },
+    "revision": "568f2e98052f341155efad33c5ecaeec7df227b1bf3b9adbd57a225aec1e9a4b",
+    "semi_sites": 1310
+  },
+  "reader": {
+    "control": {
+      "semi_C": {
+        "full_windows": 0,
+        "sites": 0
+      },
+      "semi_N": {
+        "full_windows": 0,
+        "sites": 0
+      }
+    },
+    "semi_C": {
+      "full_windows": 223,
+      "sites": 232
+    },
+    "semi_N": {
+      "full_windows": 1071,
+      "sites": 1097
+    }
+  },
+  "universal": {
+    "counts": {
+      "attribution": 106567,
+      "audit": 106567,
+      "confidence": 0,
+      "event": 40223,
+      "evidence": 106369,
+      "lineage": 106567,
+      "mapping": 46273,
+      "protein": 40958,
+      "psm": 106567,
+      "run": 2,
+      "scv_row": 0,
+      "site": 40204,
+      "source": 3,
+      "universal_alternative": 19842,
+      "universal_identification": 106567
+    },
+    "event_classes": {
+      "fully_tryptic_control": 38234,
+      "native_terminus_control": 660,
+      "semi_C": 232,
+      "semi_N": 1097
+    },
+    "proof": {
+      "events": 40223,
+      "evidence_by_class": {
+        "fully_tryptic_control": 102170,
+        "native_terminus_control": 1787,
+        "semi_C": 425,
+        "semi_N": 1987
+      },
+      "rows": 106567,
+      "scientific_projection_sha256": "6d92ea74a131305685102314412cd3a1ecc177893ee587468d5996072c3675fc",
+      "semi_sites": 1310,
+      "sites": 40204,
+      "status": "PASS",
+      "statuses": {
+        "alternative_IL_only": 1140,
+        "alternative_exact": 18702,
+        "primary_concordant": 106369,
+        "primary_ntt_disagreement": 198,
+        "rows": 106567
+      }
+    },
+    "revision": "568f2e98052f341155efad33c5ecaeec7df227b1bf3b9adbd57a225aec1e9a4b",
+    "semi_sites": 1310
+  }
+}

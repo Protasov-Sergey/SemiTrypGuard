@@ -1,0 +1,12 @@
+usage: run_original.py [-h] --manifest MANIFEST --out OUT --log-dir LOG_DIR
+                       [--forensic] [--forensic-dir FORENSIC_DIR]
+                       [--expected-science EXPECTED_SCIENCE]
+
+options:
+  -h, --help            show this help message and exit
+  --manifest MANIFEST
+  --out OUT
+  --log-dir LOG_DIR
+  --forensic
+  --forensic-dir FORENSIC_DIR
+  --expected-science EXPECTED_SCIENCE

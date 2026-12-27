@@ -1,0 +1,12 @@
+{
+ "C01.009":{"merops_name":"cathepsin V","genes":["CTSV"],"accession":"O60911"},
+ "C01.032":{"merops_name":"cathepsin L","genes":["CTSL"],"accession":"P07711"},
+ "C01.034":{"merops_name":"cathepsin S","genes":["CTSS"],"accession":"P25774"},
+ "C01.036":{"merops_name":"cathepsin K","genes":["CTSK"],"accession":"P43235"},
+ "C01.060":{"merops_name":"cathepsin B","genes":["CTSB"],"accession":"P07858"},
+ "C13.004":{"merops_name":"legumain, animal-type","genes":["LGMN"],"accession":"Q99538"},
+ "C14.003":{"merops_name":"caspase-3","genes":["CASP3"],"accession":"P42574"},
+ "C14.005":{"merops_name":"caspase-6","genes":["CASP6"],"accession":"P55212"},
+ "M10.003":{"merops_name":"matrix metallopeptidase-2","genes":["MMP2"],"accession":"P08253"},
+ "M10.005":{"merops_name":"matrix metallopeptidase-3","genes":["MMP3"],"accession":"P08254"}
+}

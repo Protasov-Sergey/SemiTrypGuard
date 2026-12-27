@@ -1,0 +1,14 @@
+usage: run_external.py [-h] --manifest MANIFEST --work-root WORK_ROOT --mode
+                       {original,observed} [--trace] [--forensic]
+                       [--min-free-gib MIN_FREE_GIB]
+                       [--expected-science EXPECTED_SCIENCE]
+
+options:
+  -h, --help            show this help message and exit
+  --manifest MANIFEST
+  --work-root WORK_ROOT
+  --mode {original,observed}
+  --trace
+  --forensic
+  --min-free-gib MIN_FREE_GIB
+  --expected-science EXPECTED_SCIENCE

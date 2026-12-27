@@ -1,0 +1,179 @@
+{
+  "schema_version": "native-intake-2",
+  "files": [
+    {
+      "key": "supplied_fasta",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/kit/data/SemiTrypGuard_native_origin_v2/FASTA/sprot_human_160320_shuffled.fasta",
+      "sha256": "11da5f83ca4f495d8f299f03e37331335eb2fc0063662b2d92672c6d997893c7",
+      "role": "fasta"
+    },
+    {
+      "key": "B1S1_f01_xml",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/kit/data/SemiTrypGuard_native_origin_v2/B1S1/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f01.pep.xml",
+      "sha256": "418f1952d5a42169cbbd5222b1b5598b906ad1206cef3294e4d4c44a857856be",
+      "role": "pepxml"
+    },
+    {
+      "key": "B1S1_f01_psms_full",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/kit/data/SemiTrypGuard_native_intake/B1S1/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f01_PSMs_full.tsv",
+      "sha256": "a44a78d7947123280145347fa51da38a01058030a72a6214ebb3176e3162e093",
+      "role": "psms_full"
+    },
+    {
+      "key": "B1S1_f01_psms_filtered",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/kit/data/SemiTrypGuard_native_intake/B1S1/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f01_PSMs.tsv",
+      "sha256": "ade015af4b5aaf23dc632393803df92b800fa807b467983ce25aad3bb274aa2b",
+      "role": "psms_filtered"
+    },
+    {
+      "key": "B1S1_f01_peptide",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/kit/data/SemiTrypGuard_native_intake/B1S1/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f01_peptides.tsv",
+      "sha256": "512c01a5a984b04dc64e23cf824e1a590d20f37038569bd33b49130c82f30ec6",
+      "role": "peptide"
+    },
+    {
+      "key": "B1S1_f01_protein",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/kit/data/SemiTrypGuard_native_intake/B1S1/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f01_proteins.tsv",
+      "sha256": "b7ce5cff3a39e3db88f5a33ea4fce1e6af0890c721df2bcce81685574ec8be54",
+      "role": "protein"
+    },
+    {
+      "key": "B1S1_f01_protein_group",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/kit/data/SemiTrypGuard_native_intake/B1S1/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f01_protein_groups.tsv",
+      "sha256": "f74394d818a8391bf448e2505fd675a4dd38d1d8dc906212ee399e82e6c1c716",
+      "role": "protein_group"
+    },
+    {
+      "key": "B1S1_f01_log",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/kit/data/SemiTrypGuard_native_origin_v2/B1S1/B1S1.scavager.log",
+      "sha256": "f549e5e369630b0d769838839e829e72d7ea5943e01e7dc2d747671412a003d3",
+      "role": "log"
+    },
+    {
+      "key": "B1S1_f01_command",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/kit/data/SemiTrypGuard_native_origin_v2/B1S1/scavager_command.txt",
+      "sha256": "4f6f61b913dd412c451254a8f746f3b6c4eda010863c74e94494d273e52ffae5",
+      "role": "command"
+    },
+    {
+      "key": "B1S1_f01_input_list",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/kit/data/SemiTrypGuard_native_origin_v2/B1S1/input_identifications.txt",
+      "sha256": "934ad9b92907ec98938f55e85e60b11329c0e7985efeacd5b0505f02f2a2f6cc",
+      "role": "input_list"
+    },
+    {
+      "key": "B1S1_f01_done",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/kit/data/SemiTrypGuard_native_intake/B1S1/DONE",
+      "sha256": "3759d623014c3fee38cd62274698ca9e99e6cca0228d224df39e14c1742b2a31",
+      "role": "done"
+    },
+    {
+      "key": "B1S1_f02_pepxml",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/f02/stg_stage2_B1S1_f02/IdentiPy/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f02.pep.xml",
+      "sha256": "4966095ab99bd33aa5dfcf8ce0b50e495ebe667d761aac23e74a119e6ae4f9cd",
+      "role": "pepxml"
+    },
+    {
+      "key": "B1S1_f02_psms_full",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/f02/stg_stage2_B1S1_f02/Scavager/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f02_PSMs_full.tsv",
+      "sha256": "3669169de5e8207d7bdc64b1593e9e853dc14c781604001258989d779afbe490",
+      "role": "psms_full"
+    },
+    {
+      "key": "B1S1_f02_psms_filtered",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/f02/stg_stage2_B1S1_f02/Scavager/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f02_PSMs.tsv",
+      "sha256": "4806c9fd6af454bf6fd2e0e581ac6ec1d5930528eea47fc8bff09478a13eee1e",
+      "role": "psms_filtered"
+    },
+    {
+      "key": "B1S1_f02_peptide",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/f02/stg_stage2_B1S1_f02/Scavager/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f02_peptides.tsv",
+      "sha256": "f639ece6bf95bfc97c9652136e4d2cd2af8cef602594885269cb5ecb113b6658",
+      "role": "peptide"
+    },
+    {
+      "key": "B1S1_f02_protein",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/f02/stg_stage2_B1S1_f02/Scavager/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f02_proteins.tsv",
+      "sha256": "3b99d47923cac41c864eae888bb3c3ae285af8352927852a2c3cde6e9b6c0dd8",
+      "role": "protein"
+    },
+    {
+      "key": "B1S1_f02_protein_group",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/f02/stg_stage2_B1S1_f02/Scavager/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f02_protein_groups.tsv",
+      "sha256": "9619caef9eb1851e4ed4bba46b781b0a57b425cd298877436ac1a4c62410b6d3",
+      "role": "protein_group"
+    },
+    {
+      "key": "B1S1_f02_done",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/f02/stg_stage2_B1S1_f02/provenance/DONE",
+      "sha256": "3759d623014c3fee38cd62274698ca9e99e6cca0228d224df39e14c1742b2a31",
+      "role": "done"
+    },
+    {
+      "key": "B1S1_f02_log",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/f02/stg_stage2_B1S1_f02/provenance/B1S1.scavager.log",
+      "sha256": "f549e5e369630b0d769838839e829e72d7ea5943e01e7dc2d747671412a003d3",
+      "role": "log"
+    },
+    {
+      "key": "B1S1_f02_command",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/f02/stg_stage2_B1S1_f02/provenance/scavager_command.txt",
+      "sha256": "4f6f61b913dd412c451254a8f746f3b6c4eda010863c74e94494d273e52ffae5",
+      "role": "command"
+    },
+    {
+      "key": "B1S1_f02_input_list",
+      "path": "/workspace/scratch/08cad177a27b/stage22/inputs/f02/stg_stage2_B1S1_f02/provenance/input_identifications.txt",
+      "sha256": "934ad9b92907ec98938f55e85e60b11329c0e7985efeacd5b0505f02f2a2f6cc",
+      "role": "input_list"
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "B1S1_f01",
+      "pepxml": "B1S1_f01_xml",
+      "psms_full": "B1S1_f01_psms_full",
+      "psms_filtered": "B1S1_f01_psms_filtered",
+      "fasta": "supplied_fasta",
+      "supplied_reference_sha256": "11da5f83ca4f495d8f299f03e37331335eb2fc0063662b2d92672c6d997893c7",
+      "auxiliary": [
+        "B1S1_f01_peptide",
+        "B1S1_f01_protein",
+        "B1S1_f01_protein_group",
+        "B1S1_f01_done"
+      ]
+    },
+    {
+      "run_id": "B1S1_f02",
+      "pepxml": "B1S1_f02_pepxml",
+      "psms_full": "B1S1_f02_psms_full",
+      "psms_filtered": "B1S1_f02_psms_filtered",
+      "fasta": "supplied_fasta",
+      "supplied_reference_sha256": "11da5f83ca4f495d8f299f03e37331335eb2fc0063662b2d92672c6d997893c7",
+      "auxiliary": [
+        "B1S1_f02_peptide",
+        "B1S1_f02_protein",
+        "B1S1_f02_protein_group",
+        "B1S1_f02_done"
+      ]
+    }
+  ],
+  "invocations": [
+    {
+      "invocation_id": "SCV_4e1afab8970ab37093e95e67",
+      "log": "B1S1_f01_log",
+      "command": "B1S1_f01_command",
+      "input_list": "B1S1_f01_input_list",
+      "member_bindings": {
+        "/home/protasovs/semitryptic_project/PDC000118/05_identipy/per_file/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f01/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f01.pep.xml": "B1S1_f01",
+        "/home/protasovs/semitryptic_project/PDC000118/05_identipy/per_file/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f02/01CPTAC_OVprospective_W_PNNL_20161212_B1S1_f02.pep.xml": "B1S1_f02"
+      },
+      "missing_policy": "declare_external",
+      "provenance_kind": "historical_source_documents",
+      "union": null
+    }
+  ],
+  "decoy_prefix": "DECOY_",
+  "allow_row_quarantine": false,
+  "mapping_cache_entries": 2048
+}

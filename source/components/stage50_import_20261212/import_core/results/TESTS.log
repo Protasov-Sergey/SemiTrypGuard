@@ -1,0 +1,39 @@
+test_additional_nonmeta_table_is_rejected (test_preflight_safeguards.CompletenessTests.test_additional_nonmeta_table_is_rejected) ... ok
+test_backup_hash_mismatch_is_fail (test_preflight_safeguards.CompletenessTests.test_backup_hash_mismatch_is_fail) ... ok
+test_complete_fixture_is_run_local_pass_only (test_preflight_safeguards.CompletenessTests.test_complete_fixture_is_run_local_pass_only) ... ok
+test_domain_failure_is_fail (test_preflight_safeguards.CompletenessTests.test_domain_failure_is_fail) ... ok
+test_each_missing_backup_is_incomplete_despite_import_success (test_preflight_safeguards.CompletenessTests.test_each_missing_backup_is_incomplete_despite_import_success) ... ok
+test_each_missing_boundary_is_incomplete (test_preflight_safeguards.CompletenessTests.test_each_missing_boundary_is_incomplete) ... ok
+test_expected_scientific_hash_and_source_failures (test_preflight_safeguards.CompletenessTests.test_expected_scientific_hash_and_source_failures) ... ok
+test_frozen_28_files_unchanged (test_preflight_safeguards.CompletenessTests.test_frozen_28_files_unchanged) ... ok
+test_missing_post_close_is_not_pass (test_preflight_safeguards.CompletenessTests.test_missing_post_close_is_not_pass) ... ok
+test_post_close_different_content_is_fail (test_preflight_safeguards.CompletenessTests.test_post_close_different_content_is_fail) ... ok
+test_probe_error_is_not_success (test_preflight_safeguards.CompletenessTests.test_probe_error_is_not_success) ... ok
+test_runtime_metadata_may_differ_but_science_may_not (test_preflight_safeguards.CompletenessTests.test_runtime_metadata_may_differ_but_science_may_not) ... ok
+test_imported_incomplete_driver_cannot_be_promoted_by_independent_pass (test_preflight_safeguards.ExternalControllerTests.test_imported_incomplete_driver_cannot_be_promoted_by_independent_pass) ... ok
+test_trace_denied_blocks_import_without_silent_fallback (test_preflight_safeguards.ExternalControllerTests.test_trace_denied_blocks_import_without_silent_fallback) ... ok
+test_export_error_not_masked_by_diagnostic_finally (test_preflight_safeguards.ForensicTests.test_export_error_not_masked_by_diagnostic_finally) ... ok
+test_native_traceback_not_replaced_by_earlier_diagnostic_error (test_preflight_safeguards.ForensicTests.test_native_traceback_not_replaced_by_earlier_diagnostic_error) ... ok
+test_open_unlinked_temporary_retained_without_changing_offset (test_preflight_safeguards.ForensicTests.test_open_unlinked_temporary_retained_without_changing_offset) ... ok
+test_optout_keeps_original_cleanup (test_preflight_safeguards.ForensicTests.test_optout_keeps_original_cleanup) ... ok
+test_original_traceback_survives_cleanup_error (test_preflight_safeguards.ForensicTests.test_original_traceback_survives_cleanup_error) ... ok
+test_raw_candidate_companions_temporaries_traceback_before_cleanup (test_preflight_safeguards.ForensicTests.test_raw_candidate_companions_temporaries_traceback_before_cleanup) ... ok
+test_retention_copy_failure_suppresses_cleanup_and_preserves_exception (test_preflight_safeguards.ForensicTests.test_retention_copy_failure_suppresses_cleanup_and_preserves_exception) ... ok
+test_symlink_is_not_followed (test_preflight_safeguards.ForensicTests.test_symlink_is_not_followed) ... ok
+test_unowned_stage_is_rejected (test_preflight_safeguards.ForensicTests.test_unowned_stage_is_rejected) ... ok
+test_backup_disk_guard_is_explicit_probe_error (test_stage23.IsolationTests.test_backup_disk_guard_is_explicit_probe_error) ... ok
+test_domain_failure_is_not_success (test_stage23.IsolationTests.test_domain_failure_is_not_success) ... ok
+test_fd_observation_declares_scope (test_stage23.IsolationTests.test_fd_observation_declares_scope) ... ok
+test_no_snapshot_during_uncommitted_writer (test_stage23.IsolationTests.test_no_snapshot_during_uncommitted_writer) ... ok
+test_observer_backup_is_consistent_and_source_unchanged (test_stage23.IsolationTests.test_observer_backup_is_consistent_and_source_unchanged) ... ok
+test_observer_preserves_original_compact_and_restores_export (test_stage23.IsolationTests.test_observer_preserves_original_compact_and_restores_export) ... ok
+test_original_export_reads_only (test_stage23.IsolationTests.test_original_export_reads_only) ... ok
+test_original_vs_harness_compact_bytes_and_sql (test_stage23.IsolationTests.test_original_vs_harness_compact_bytes_and_sql) ... ok
+test_parent_directory_fsync_primitive (test_stage23.IsolationTests.test_parent_directory_fsync_primitive) ... ok
+test_parent_fsync_failure_is_not_rollback (test_stage23.IsolationTests.test_parent_fsync_failure_is_not_rollback) ... ok
+test_readonly_probe_does_not_repair_or_delete_companion (test_stage23.IsolationTests.test_readonly_probe_does_not_repair_or_delete_companion) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.301s
+
+OK

@@ -1,0 +1,28 @@
+{
+  "changed": {
+    "components/stage50_1_native/SHA256SUMS": {
+      "before": "9f757c79c13db6a2bacb54067986227c741ba553888ed4b0a71d8f6a71c46cc4",
+      "after": "11110ffad2d20e203a59a3fd7846dab02794938369c99410425e1b86a2eabc00"
+    },
+    "components/stage50_1_native/universal_ui/studio_app_universal.py": {
+      "before": "1ee9a6062e716e329b2c2892cb24d506a7339ceb7a92e8e4a9dacf62de1c1194",
+      "after": "bf5dd54e7757f303530caacd9063b8b72c45556d220a44ff236f82986d73086e"
+    },
+    "components/stage50_import_20261212/product_ui/studio_app_stage50.py": {
+      "before": "d6fb1e2b37e56f65d02ab332d500b081b93bd3053747c6dced354cf99ae4e815",
+      "after": "06c104a3fd2720b21fbf991ddfdf1a8366c15481a004b4ed9cba0a6f46898c13"
+    },
+    "launch.py": {
+      "before": "9b8cca36335d23eeaceaa874f352287a8591dfe913daf11b17be4a7a30875176",
+      "after": "0f4ad16551e47f3b3c0f3dece0ff539faf2b0ca3c07a91ee0cd3a494882768cd"
+    },
+    "manager_app.py": {
+      "before": "e5b171609d66ea1aaaf314ff939bb34dacb5e358cdb6cda4a02d8109df39c425",
+      "after": "de4aeba2bf28e4e8cee3c1c14b091d1006b36be29ca2e9faff79679844d047c6"
+    },
+    "project_manager.py": {
+      "before": "9b3ff972cdfad7900388a3f0f135e2009a8abfc76e0fc53af3354e119ce6a8d6",
+      "after": "adbd1f7a5d8a10731033f0e98e0271956bdcc6aedaad8d0eb8b7e658ee7d06f1"
+    }
+  }
+}

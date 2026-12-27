@@ -1,0 +1,69 @@
+{
+  "Substrate_search": [
+    "cleavageID",
+    "code",
+    "Substrate_name",
+    "Substrate_formula",
+    "Site_P4",
+    "Site_P3",
+    "Site_P2",
+    "Site_P1",
+    "Site_P1prime",
+    "Site_P2prime",
+    "Site_P3prime",
+    "Site_P4prime",
+    "Ref",
+    "Uniprot",
+    "resnum",
+    "organism",
+    "Protease",
+    "CutDB",
+    "PRIDE",
+    "range",
+    "peptide_identification",
+    "peptidase_identification",
+    "cleavage_type",
+    "mernum"
+  ],
+  "cleavage": [
+    "code",
+    "uniprot_acc",
+    "p1",
+    "cleavage_evidence",
+    "cleavage_type",
+    "cleavage_notes",
+    "cleavage_ontology",
+    "cleavage_location",
+    "residue_range",
+    "cutdb",
+    "Ref",
+    "peptide_identification",
+    "peptidase_identification",
+    "mernum"
+  ],
+  "code": [
+    "code",
+    "family",
+    "subfamily",
+    "ec",
+    "peplist",
+    "peplist_created",
+    "audit_to",
+    "published",
+    "storable",
+    "subcode"
+  ],
+  "protein_name": [
+    "code",
+    "name",
+    "type"
+  ],
+  "substrate": [
+    "uniprot_acc",
+    "sequence",
+    "checksum",
+    "uniprot_desc",
+    "taxonomy_id",
+    "md5"
+  ]
+}

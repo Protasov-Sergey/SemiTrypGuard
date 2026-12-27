@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><style>
+*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;color:#493853;background:transparent}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 2px}
+button{color:#493853;background:#fff;border:1px solid #a99caf;border-radius:6px;padding:9px 12px;min-height:44px;font:inherit;cursor:pointer}
+button:focus-visible,[data-select]:focus-visible{outline:3px solid #65516f;outline-offset:2px}
+#view{max-height:620px;overflow:auto;border:1px solid #ded9d2;border-radius:8px;background:#fff}
+#view svg{width:auto;height:auto;display:block;max-width:none}
+#view.expanded svg{width:100%;min-width:0;max-width:100%}
+[data-select]{cursor:pointer}[data-select]:hover,[data-select][aria-pressed="true"]{filter:drop-shadow(0 0 2px #493853)}
+[data-select].dim{opacity:.13}
+#status{font-size:16px}
+</style></head><body>
+<div id="view"></div><div class="toolbar"><button id="zoom">Fit figure</button><button id="png">Download PNG (300 dpi)</button><span id="status" role="status"></span></div>
+<script>
+const view=document.getElementById('view'),status=document.getElementById('status');
+let args={}, lastSvg='', counter=0;
+function send(type,extra={}){parent.postMessage({isStreamlitMessage:true,type,...extra},'*')}
+function height(){send('streamlit:setFrameHeight',{height:Math.ceil(document.body.scrollHeight)+4})}
+new ResizeObserver(height).observe(document.body);
+function select(e){const g=e.target.closest('[data-select]');if(!g)return;
+ const value=JSON.parse(g.dataset.select);for(const n of view.querySelectorAll('[data-select]'))n.setAttribute('aria-pressed',String(n===g));status.textContent=g.getAttribute('aria-label')||'Selection sent';
+ send('streamlit:setComponentValue',{value:{scope:args.scope,selection:value,event:Date.now()+'-'+(++counter)},dataType:'json'});
+}
+view.addEventListener('pointerover',e=>{
+ const g=e.target.closest('[data-select]');if(!g)return;const sel=JSON.parse(g.dataset.select);if(!['code','protein'].includes(sel[0]))return;
+ for(const n of view.querySelectorAll('[data-select]')){const v=JSON.parse(n.dataset.select);const keep=n===g||(v[0]==='edge'&&(sel[0]==='code'?v[1]===sel[1]:v[2]===sel[1]));n.classList.toggle('dim',!keep)}
+});
+view.addEventListener('pointerout',e=>{if(e.target.closest('[data-select]')!==e.relatedTarget?.closest?.('[data-select]'))for(const n of view.querySelectorAll('.dim'))n.classList.remove('dim')});
+view.addEventListener('click',select);view.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(e)}});
+document.getElementById('zoom').onclick=()=>{view.classList.toggle('expanded');document.getElementById('zoom').textContent=view.classList.contains('expanded')?'Actual size':'Fit figure';height()};
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.data.type!=='streamlit:render')return;
+ args=e.data.args||{};if(args.svg!==lastSvg){lastSvg=args.svg||'';const doc=new DOMParser().parseFromString(lastSvg,'image/svg+xml');const svg=doc.documentElement;
+ if(svg.localName!=='svg'||svg.querySelector('script,foreignObject')){status.textContent='Invalid SVG';return}
+ // Accept only local vector markup, never event handlers or externally loaded resources.
+ for(const el of svg.querySelectorAll('*'))for(const a of [...el.attributes])if(/^on/i.test(a.name)||/href$/i.test(a.name))el.removeAttribute(a.name);
+ const box=svg.viewBox.baseVal;svg.setAttribute('width',box.width);svg.setAttribute('height',box.height);view.replaceChildren(document.importNode(svg,true));status.textContent=''}
+ view.hidden=!args.show;document.getElementById('zoom').hidden=!args.show;height();
+});
+function crc32(bytes){let crc=-1;for(const b of bytes){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}return (crc^-1)>>>0}
+function chunk(type,payload){const b=new Uint8Array(12+payload.length),d=new DataView(b.buffer);d.setUint32(0,payload.length);b.set([...type].map(x=>x.charCodeAt(0)),4);b.set(payload,8);d.setUint32(8+payload.length,crc32(b.subarray(4,8+payload.length)));return b}
+function dpi300(bytes,metadata){
+ const p=new Uint8Array(21),d=new DataView(p.buffer);d.setUint32(0,9);p.set([112,72,89,115],4);d.setUint32(8,11811);d.setUint32(12,11811);p[16]=1;d.setUint32(17,crc32(p.subarray(4,17)));
+ let parts=[bytes.subarray(0,8)],i=8;
+ while(i<bytes.length){const n=new DataView(bytes.buffer,bytes.byteOffset+i).getUint32(0)+12;const type=String.fromCharCode(...bytes.subarray(i+4,i+8));if(type!=='pHYs')parts.push(bytes.subarray(i,i+n));if(type==='IHDR'){parts.push(p);if(metadata){const t=JSON.stringify(JSON.parse(metadata)).replace(/[^\x00-\x7F]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));parts.push(chunk('tEXt',new TextEncoder().encode('Stage63\0'+t)))}}i+=n}
+ return new Blob(parts,{type:'image/png'});
+}
+document.getElementById('png').onclick=async()=>{
+ let url;
+ try{const svg=view.querySelector('svg'),box=svg.viewBox.baseVal;const scale=300/96;
+ const canvas=document.createElement('canvas');canvas.width=Math.ceil(box.width*scale);canvas.height=Math.ceil(box.height*scale);
+ if(canvas.width*canvas.height>80000000)throw Error('Figure exceeds raster limit; use SVG');
+ const clone=svg.cloneNode(true);clone.setAttribute('width',box.width);clone.setAttribute('height',box.height);
+ url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml;charset=utf-8'}));
+ const img=new Image();img.src=url;await img.decode();const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG encoding failed');
+ const out=URL.createObjectURL(dpi300(new Uint8Array(await blob.arrayBuffer()),svg.querySelector('metadata')?.textContent));const a=document.createElement('a');a.href=out;a.download=(args.filename||'figure')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(out),30000);status.textContent='PNG prepared';
+ }catch(e){status.textContent=e.message}finally{if(url)URL.revokeObjectURL(url)}
+};
+send('streamlit:componentReady',{apiVersion:1});height();
+</script></body></html>

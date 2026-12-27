@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "study": "study_pxd049007_demo",
+  "format": "fragpipe",
+  "revision": "17fe1a6c8374525665e5dacdb057ef9b27c1a45c387a873e242f69e58b3c614a",
+  "native_sha256": "f53512554b9c04aa7cfe2578a5555616ffa1ee3d02558cf978ed4f517eacd3da",
+  "annotation_sha256": "ccd8496e0e02b7a02f74cdbd4ae14e62aa9070a89db0eae3462ab95ab3f64f8c",
+  "merops_sha256": "da2e976c7993a7c19adebf8ae2a12a237d8731bcc8cc1a83053bae4252b53af2",
+  "annotation_stage": "stage41_2_known_sites_v1",
+  "counts": {
+    "psm": 115615,
+    "site": 63780,
+    "event": 64077,
+    "evidence": 115345
+  },
+  "annotation_rows": {
+    "sites": 7504,
+    "cleavage_candidates": 1453,
+    "search_metadata": 1886,
+    "external_substrates": 2042,
+    "protease_codes": 67,
+    "protease_names": 414,
+    "protease_summary": 68
+  },
+  "controls": {
+    "coverage_all": [
+      943,
+      7504
+    ],
+    "coverage_human": [
+      935,
+      7504
+    ],
+    "human_experimental_C13.004": {
+      "unique_exported_accessions": 64,
+      "unique_associations": 104
+    }
+  },
+  "exclusive_coverage_all": [
+    6561,
+    1,
+    606,
+    336
+  ],
+  "exclusive_coverage_human": [
+    6569,
+    1,
+    599,
+    335
+  ],
+  "exact_association_triples_all": 1424,
+  "expected_files": {
+    "merops_context_v2_ux3c_fdp/annotation.zip": "ccd8496e0e02b7a02f74cdbd4ae14e62aa9070a89db0eae3462ab95ab3f64f8c",
+    "project.json": "b1406f8ccce2f634f3f5bfd5e66bfd130213b8b894dc2dd9c17b865b7d55a413",
+    "request.json": "d99d140262743fabf5e5635cf0467729164b26babdce93d2946a863db934651a",
+    "store/native.sqlite": "f53512554b9c04aa7cfe2578a5555616ffa1ee3d02558cf978ed4f517eacd3da",
+    "store/report.json": "107d950057a58d82afbc35d109a6722c28d13146fc49d04237ac01686f7b983b"
+  },
+  "scientific_import_performed": false,
+  "viewer": {
+    "status": "PASS",
+    "checks": [
+      "workspace_home",
+      "my_studies",
+      "select_existing_PXD049007",
+      "open_analytical_studio",
+      "biological_evidence",
+      "human_experimental_context",
+      "Coverage",
+      "Matrix",
+      "Network",
+      "Site explorer"
+    ],
+    "method": "Real Streamlit AppTest (not browser)"
+  }
+}

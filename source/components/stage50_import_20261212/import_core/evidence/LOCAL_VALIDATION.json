@@ -1,0 +1,16 @@
+{
+  "full_imports_in_work": 0,
+  "external_host_runs": 0,
+  "tests": 34,
+  "previous_tests": 11,
+  "new_tests": 23,
+  "result": "PASS",
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "dependencies": {
+    "pydantic": "2.14.0",
+    "lxml": "6.1.1"
+  },
+  "bash_syntax": "PASS",
+  "core_files_unchanged": 28
+}

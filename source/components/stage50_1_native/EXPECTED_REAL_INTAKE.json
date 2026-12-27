@@ -1,0 +1,110 @@
+{
+  "stage": "5.0.1A",
+  "status": "PASS_INTAKE_ONLY",
+  "scope": "DDA PSM normalization and primary-coordinate QC, not SQLite integration or FDR recalibration",
+  "recovery_sha256": "0d5393a460d6ad7091ee5fc6589b736424ae91c4524e060e28e81b829f2837d7",
+  "fasta_sha256": "070b715e4f82b5dbff278335e9576b1ff7cc2c4c116c3eddec9cc5f883f3a992",
+  "fasta_records": 40958,
+  "effective_semi_parameters_sha256": "86e5af7655881d207be05f2df42ae9d5be0d82943042e4f3b70fc88fd3a7bd97",
+  "group_variable": "0",
+  "tables": {
+    "full_Control_1": {
+      "counts": {
+        "rows": 52886,
+        "reported_ntt_2": 52886,
+        "primary_concordant": 52886,
+        "with_alternatives": 4094,
+        "with_assigned_modifications": 12113,
+        "ntt_disagreement_without_clip": 1036,
+        "clip_explains_ntt": 1036
+      },
+      "alternative_mapping_counts": {
+        "exact": 8403,
+        "IL_only": 390
+      },
+      "primary_candidate_sites": 0,
+      "primary_candidate_events": 0,
+      "candidate_sites_with_at_least_one_PSM_without_reported_alternatives": 0,
+      "source_sha256": "7c3badf349fc9bbd2321f09a046e275f30e457880f5dc64f3be17c4c7ede22a6",
+      "universal_sha256": "5883035d18c726328cb29eaf5fcd642cc00182cc569590a0b52726ea5dc1a8c2",
+      "diagnostics_sha256": "ef0f9f4dc538ed67a04fd1f7d9391fc261b47928a89741d3901b20e39bac87c5",
+      "roundtrip": "PASS",
+      "digestion": {
+        "cut": "KR",
+        "nocut": "",
+        "clip_nterm_m": true
+      }
+    },
+    "semi_Control_1": {
+      "counts": {
+        "rows": 53209,
+        "reported_ntt_2": 51921,
+        "primary_concordant": 53113,
+        "with_alternatives": 4502,
+        "with_assigned_modifications": 12193,
+        "reported_ntt_1": 1288,
+        "concordant_semi_psms": 1200,
+        "semi_N": 999,
+        "semi_C": 201,
+        "ntt_disagreement_without_clip": 1133,
+        "clip_explains_ntt": 1037,
+        "primary_ntt_disagreement": 96,
+        "ntt_disagreement_reported_1": 88,
+        "ntt_disagreement_reported_2": 8
+      },
+      "alternative_mapping_counts": {
+        "exact": 9280,
+        "IL_only": 568
+      },
+      "primary_candidate_sites": 976,
+      "primary_candidate_events": 985,
+      "candidate_sites_with_at_least_one_PSM_without_reported_alternatives": 769,
+      "source_sha256": "62a9d52396215591ffc66457f0f29d510287269659050662ec6d98f40a346882",
+      "universal_sha256": "b477381de8cb06633a9884892b4878b65ff427aad63f41696c95cf8468fc90b5",
+      "diagnostics_sha256": "79e62ef8055de3148e49e847b72130de3cdbe44d94a05bc8a2c5b6123b720740",
+      "roundtrip": "PASS",
+      "digestion": {
+        "cut": "KR",
+        "nocut": "",
+        "clip_nterm_m": true
+      }
+    },
+    "semi_Control_10": {
+      "counts": {
+        "rows": 53358,
+        "reported_ntt_2": 52053,
+        "primary_concordant": 53256,
+        "with_alternatives": 4627,
+        "with_assigned_modifications": 14992,
+        "reported_ntt_1": 1305,
+        "concordant_semi_psms": 1212,
+        "semi_N": 988,
+        "semi_C": 224,
+        "ntt_disagreement_without_clip": 1174,
+        "clip_explains_ntt": 1072,
+        "primary_ntt_disagreement": 102,
+        "ntt_disagreement_reported_1": 93,
+        "ntt_disagreement_reported_2": 9
+      },
+      "alternative_mapping_counts": {
+        "exact": 9422,
+        "IL_only": 572
+      },
+      "primary_candidate_sites": 944,
+      "primary_candidate_events": 960,
+      "candidate_sites_with_at_least_one_PSM_without_reported_alternatives": 729,
+      "source_sha256": "83e59a0293cc9c4954534fcc1cb81bae9d4ea5e6b75afca25d54825b9fd573b1",
+      "universal_sha256": "5a469d64e5dfcb9bf14a4fac87934c8fb55564b41b0c98041e1ce3304f508f26",
+      "diagnostics_sha256": "9409a850dc08eac6d49baea9718db62bf1c96808a0b0f0da33907eb96749b357",
+      "roundtrip": "PASS",
+      "digestion": {
+        "cut": "KR",
+        "nocut": "",
+        "clip_nterm_m": true
+      }
+    }
+  },
+  "original_workflow_sha256": "8ed92d0d9c476bc41c3e7b486147049618598b2e95f3e490cf2718197b2a036f",
+  "semi_union_primary_candidate_sites": 1310,
+  "semi_union_primary_candidate_events": 1329
+}

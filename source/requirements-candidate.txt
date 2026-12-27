@@ -1,0 +1,5 @@
+# Original IdentiPy–Scavager core dependency pins. Streamlit constraint is a
+# candidate range, not a fully validated lock; capture the tested environment.
+pydantic==2.14.0
+lxml==6.1.1
+streamlit>=1.50,<2

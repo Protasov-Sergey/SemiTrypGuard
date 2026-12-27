@@ -1,0 +1,47 @@
+[
+  {
+    "path": "src/observer.py",
+    "baseline_sha256": "d30bb797d19950d5bb8dc39bd757fa45d93fa83dc4eb831a51dfcda4109c029e",
+    "new_sha256": "1c2cb29c314d2bab485302aca0906da8e549ceefc6ce0939d76a8d8c84a76a8a"
+  },
+  {
+    "path": "src/diagnostic_policy.py",
+    "baseline_sha256": null,
+    "new_sha256": "669ea5625d2e2633c365b02b13140d4e88e4116e49beac86934516fb86b1f27d"
+  },
+  {
+    "path": "src/forensic_mode.py",
+    "baseline_sha256": null,
+    "new_sha256": "1fda9603114867de11f71b1f7a2d85b1112eb2985ac4e2ac7bb17c20dcbc9588"
+  },
+  {
+    "path": "src/diagnostic_runner.py",
+    "baseline_sha256": null,
+    "new_sha256": "dac58348936991a9d502e811da13f05e4af272e3debdf8648232030793e4fc48"
+  },
+  {
+    "path": "run_observed.py",
+    "baseline_sha256": "4f369923a1a188f2a767f435886e8a74bdc83c799bfdad907644af7475a3a88e",
+    "new_sha256": "4e8737383d06bb5f9945a8f2aa1b5f451ebad3001e2c7403bd6b59208eb7b135"
+  },
+  {
+    "path": "run_original.py",
+    "baseline_sha256": null,
+    "new_sha256": "4f0a114b9eca979acbf36a21c15c763f62de07734c3a74977209240525f0d61e"
+  },
+  {
+    "path": "run_external.py",
+    "baseline_sha256": "4ac2537526b9e7b5cc73c7c1a1792190faed7e62f27f0b081e78676e0c7d0e01",
+    "new_sha256": "af0476508e8289ee0d26ff2750992b4ba3a5801108f596d23530dfcb46b7377a"
+  },
+  {
+    "path": "verify_package.py",
+    "baseline_sha256": null,
+    "new_sha256": "62a18216d7c3342e47df64ef8c1e89da2626a92baab873b0ea93987a493c5b1c"
+  },
+  {
+    "path": "tests/test_preflight_safeguards.py",
+    "baseline_sha256": null,
+    "new_sha256": "21ad19014b52eb74a76fed8668c21b6a9d513be31fc5ddf44944ee4acee458d1"
+  }
+]
